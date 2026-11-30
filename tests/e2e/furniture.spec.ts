@@ -51,3 +51,22 @@ test('draft pages stay out of the sitemap', async ({ request }) => {
   expect(xml).not.toContain('/privacy/');
   expect(xml).not.toContain('/terms/');
 });
+
+test('desktop sidebar: the current page\'s group is open, and reopens when the filter is cleared', async ({ page }) => {
+  await page.goto(url('hyperscaler-calc'));
+  const grp = page.locator('#nav a.active').locator('xpath=ancestor::details[1]');
+  await expect(grp).toHaveAttribute('open', '');
+  expect(await page.locator('#nav details[open]').count()).toBe(1);
+  await page.locator('#navq').fill('rag');
+  await page.locator('#navx').click();
+  await expect(grp).toHaveAttribute('open', '');
+});
+
+test('phone: the sidebar groups stay closed (the Explore sheet shows where you are)', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(url('hyperscaler-calc'));
+  await expect(page.locator('html')).toHaveClass(/m-nav/);
+  expect(await page.locator('#nav details[open]').count()).toBe(0);
+  await ctx.close();
+});

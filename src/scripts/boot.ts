@@ -15,6 +15,7 @@
 import './platform';
 import { enhanceA11y } from './a11y';
 import { flowHook, mobileText } from './mobile';
+import { navCurrentGroup } from './nav';
 import pages from '../generated/boot-pages.json';
 import merged from '../data/redirects.json';
 
@@ -119,6 +120,7 @@ const ATLAS = {
   after() {
     try { enhanceA11y(); } catch (e) { console.warn('[atlas] a11y', e); }
     try { mobileText(); } catch (e) { console.warn('[atlas] mobile', e); }
+    try { navCurrentGroup(); } catch (e) { console.warn('[atlas] nav', e); }
     const q = new URLSearchParams(location.search).get('q');
     if (q && exposed.srOpen) setTimeout(() => exposed.srOpen(q), 0);
     const raw = ss.get(HANDOFF);
