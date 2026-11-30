@@ -352,6 +352,24 @@
      "color": "amber"
     },
     {
+     "id": "ai-hosting",
+     "label": "AI hosting: on-prem, AWS, Azure &amp; GCP",
+     "title": "AI hosting: on-prem, AWS, Azure & GCP",
+     "color": "blue"
+    },
+    {
+     "id": "ai-tech-stack",
+     "label": "Enterprise AI tech stack",
+     "title": "Enterprise AI tech stack",
+     "color": "purple"
+    },
+    {
+     "id": "hyperscaler-calc",
+     "label": "Hyperscaler provisioning calculators",
+     "title": "Hyperscaler provisioning calculators",
+     "color": "amber"
+    },
+    {
      "id": "data-readiness",
      "label": "Data readiness assessment",
      "title": "Data readiness assessment",

@@ -1,0 +1,44 @@
+
+  <span class="kicker">Architecture · Tech stack</span>
+  <h1>Enterprise AI tech stack</h1>
+  <p class="lead">The building blocks of an enterprise AI platform, layer by layer, with the equivalent service on <b>AWS</b>, <b>Azure</b>, <b>Google Cloud</b> and an <b>on-premises</b> open-source stack. Use it to compare clouds, to plan a hybrid estate, or to check nothing is missing. Walk the stack from foundations to apps.</p>
+  <div data-flow="aistack" data-theme="soft"></div>
+  <h2>Layer by layer</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Layer</th><th>AWS</th><th>Azure</th><th>Google Cloud</th><th>On-prem / open source</th></tr>
+    <tr><td><b>Foundation models</b></td><td>Amazon Bedrock</td><td>Microsoft Foundry (incl. Azure OpenAI)</td><td>Vertex AI (Gemini, Model Garden)</td><td>Open-weight models: Llama, Mistral, Qwen, gpt-oss, Gemma</td></tr>
+    <tr><td><b>Custom model serving</b></td><td>SageMaker AI endpoints; Bedrock Custom Model Import</td><td>Foundry managed compute; Azure ML online endpoints</td><td>Vertex AI endpoints</td><td>vLLM, SGLang, NVIDIA NIM, Triton</td></tr>
+    <tr><td><b>Containers &amp; GPUs</b></td><td>EKS; EC2 P5/P6; Trainium, Inferentia</td><td>AKS; ND-series VMs</td><td>GKE; A3/A4/A4X; Cloud TPU</td><td>Kubernetes or OpenShift, NVIDIA GPU Operator, Run:ai</td></tr>
+    <tr><td><b>Agent runtime</b></td><td>Bedrock AgentCore</td><td>Foundry Agent Service</td><td>Vertex AI Agent Engine</td><td>LangGraph, CrewAI or similar on Kubernetes</td></tr>
+    <tr><td><b>Managed RAG</b></td><td>Bedrock Knowledge Bases</td><td>Azure AI Search</td><td>Vertex AI Search; Vertex AI RAG Engine</td><td>LlamaIndex, Haystack</td></tr>
+    <tr><td><b>Vector store</b></td><td>OpenSearch Service, Aurora PostgreSQL (pgvector), S3 Vectors</td><td>Azure AI Search, Cosmos DB, PostgreSQL (pgvector)</td><td>Vertex AI Vector Search, AlloyDB, BigQuery vector search</td><td>pgvector, Milvus, Qdrant, OpenSearch</td></tr>
+    <tr><td><b>Data platform</b></td><td>S3, Glue, Lake Formation, Redshift</td><td>Microsoft Fabric, Data Lake Storage, Azure Databricks</td><td>BigQuery, Cloud Storage, Dataplex</td><td>Object storage (Ceph, MinIO), Spark, Iceberg</td></tr>
+    <tr><td><b>Document processing</b></td><td>Amazon Textract</td><td>Azure AI Document Intelligence</td><td>Document AI</td><td>Docling, Unstructured, Tesseract</td></tr>
+    <tr><td><b>AI gateway</b></td><td>API Gateway, or a gateway on EKS</td><td>Azure API Management (AI gateway)</td><td>Apigee</td><td>LiteLLM, Kong, Envoy AI Gateway</td></tr>
+    <tr><td><b>Guardrails</b></td><td>Bedrock Guardrails</td><td>Azure AI Content Safety, Prompt Shields</td><td>Model Armor</td><td>Llama Guard, NeMo Guardrails, Presidio</td></tr>
+    <tr><td><b>Identity</b></td><td>IAM, IAM Identity Center</td><td>Microsoft Entra ID, managed identities</td><td>Cloud IAM, Workload Identity Federation</td><td>Keycloak, Active Directory, SPIFFE</td></tr>
+    <tr><td><b>Secrets &amp; keys</b></td><td>Secrets Manager, KMS</td><td>Key Vault</td><td>Secret Manager, Cloud KMS</td><td>HashiCorp Vault or OpenBao, HSMs</td></tr>
+    <tr><td><b>Private network</b></td><td>VPC, PrivateLink</td><td>Virtual networks, Private Link</td><td>VPC, Private Service Connect, VPC Service Controls</td><td>Segmented networks, air gap</td></tr>
+    <tr><td><b>Observability</b></td><td>CloudWatch, X-Ray</td><td>Azure Monitor, Application Insights, Foundry tracing</td><td>Cloud Monitoring, Cloud Trace</td><td>OpenTelemetry, Prometheus, Grafana, Langfuse</td></tr>
+    <tr><td><b>Evaluation</b></td><td>Bedrock Evaluations</td><td>Foundry evaluations</td><td>Vertex AI Gen AI evaluation service</td><td>promptfoo, Ragas, DeepEval</td></tr>
+    <tr><td><b>MLOps</b></td><td>SageMaker Pipelines, Model Registry</td><td>Azure ML pipelines and registries</td><td>Vertex AI Pipelines, Model Registry</td><td>Kubeflow, MLflow, Argo</td></tr>
+    <tr><td><b>Governance &amp; catalog</b></td><td>SageMaker Catalog, Lake Formation</td><td>Microsoft Purview</td><td>Dataplex Universal Catalog</td><td>OpenMetadata, DataHub</td></tr>
+    <tr><td><b>Cost</b></td><td>Cost Explorer, Budgets</td><td>Cost Management</td><td>Cloud Billing, FinOps hub</td><td>OpenCost, Kubecost</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Names as of November 2026; providers rename AI services often. Equivalents are close, not identical: check features, regions and limits for your use case.</p>
+  <h2>Three reference stacks</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag" style="color:var(--blue)">Cloud-native</span><h3>All in one cloud</h3><p>Your main cloud's model service, managed RAG and agent runtime, behind its API gateway, with its identity, logging and cost tools. Fastest to production and easiest to govern; the trade-off is lock-in to one provider's models and services.</p></div>
+    <div class="card"><span class="tag" style="color:var(--purple)">Portable</span><h3>Cloud plus open layers</h3><p>Cloud models and GPUs, but open components where switching matters: an open gateway (LiteLLM or Envoy), pgvector or OpenSearch, OpenTelemetry tracing, and an open agent framework on Kubernetes. More to run; much easier to move or add a second provider.</p></div>
+    <div class="card"><span class="tag" style="color:var(--gray)">Sovereign</span><h3>On-prem or sovereign cloud</h3><p>Open-weight models on vLLM or NIM, Kubernetes with GPUs, Milvus or pgvector, Keycloak and Vault, Langfuse and Grafana. Full control and air-gap capable; you own every upgrade, and the newest frontier models may not be available.</p></div>
+  </div>
+  <h2>Choosing</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>If this matters most</th><th>Lean towards</th></tr>
+    <tr><td>Speed to production with a small team</td><td>Cloud-native, on the cloud you already use</td></tr>
+    <tr><td>Access to a specific model family</td><td>The cloud that hosts it with the deployment type you need (several clouds host the same families)</td></tr>
+    <tr><td>Avoiding lock-in, multi-provider resilience</td><td>Portable: open gateway, open tracing, open vector store</td></tr>
+    <tr><td>Data must stay in your building or country</td><td>Sovereign: on-prem, or a cloud's sovereign or dedicated region</td></tr>
+    <tr><td>Lowest cost at very high, steady volume</td><td>Self-hosted open models on committed GPUs or on-prem; check with the <a href="#hyperscaler-calc">calculators</a></td></tr>
+  </table></div>
+  <div class="callout">Decide the few things that are hard to change first: the identity model, the gateway, the tracing standard and where your data lives. Models, frameworks and vector stores are easier to swap later. See <a href="#ai-system-design">AI system design: six layers</a> and <a href="#reference-arch">Reference architecture</a>.</div>

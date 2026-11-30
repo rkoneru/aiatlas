@@ -80,6 +80,36 @@
   "kicker": "6 · Performance"
  },
  {
+  "id": "ai-hosting",
+  "title": "AI hosting: on-prem, AWS, Azure & GCP",
+  "navLabel": "AI hosting: on-prem, AWS, Azure & GCP",
+  "group": "Architecture",
+  "inNav": true,
+  "accent": "blue",
+  "lead": "Where your models run decides your cost, your latency, who sees your data and how fast you can scale. Most enterprises end up with a mix: a provider API for most work, provisioned capacity for steady high-volume traffic, and self-hosted models where data or cost demands it. Walk one request from an app to the capacity that serves it.",
+  "kicker": "Architecture · Hosting"
+ },
+ {
+  "id": "ai-tech-stack",
+  "title": "Enterprise AI tech stack",
+  "navLabel": "Enterprise AI tech stack",
+  "group": "Architecture",
+  "inNav": true,
+  "accent": "purple",
+  "lead": "The building blocks of an enterprise AI platform, layer by layer, with the equivalent service on AWS, Azure, Google Cloud and an on-premises open-source stack. Use it to compare clouds, to plan a hybrid estate, or to check nothing is missing. Walk the stack from foundations to apps.",
+  "kicker": "Architecture · Tech stack"
+ },
+ {
+  "id": "hyperscaler-calc",
+  "title": "Hyperscaler provisioning calculators",
+  "navLabel": "Hyperscaler provisioning calculators",
+  "group": "Architecture",
+  "inNav": true,
+  "accent": "amber",
+  "lead": "Size AI capacity for an enterprise account before you talk to your cloud account team: provisioned throughput (Azure PTUs, Bedrock model units, Vertex AI GSUs) against pay-as-you-go, GPUs for self-hosted models, and a cloud versus on-premises cost of ownership. Walk the sizing steps.",
+  "kicker": "Architecture · Capacity planning"
+ },
+ {
   "id": "rag-variants",
   "title": "10 RAG architectures, from naive to multi-agent",
   "navLabel": "RAG architectures",

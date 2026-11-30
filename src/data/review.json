@@ -1,4 +1,22 @@
 {
+ "ai-hosting": {
+  "date": "2026-11-30",
+  "items": [
+   "Provider service and instance names, deployment types, commitment programs"
+  ]
+ },
+ "ai-tech-stack": {
+  "date": "2026-11-30",
+  "items": [
+   "Service names per provider (renamed often)"
+  ]
+ },
+ "hyperscaler-calc": {
+  "date": "2026-11-30",
+  "items": [
+   "Provisioned-throughput minimums, steps and terms; GPU memory sizes"
+  ]
+ },
  "ai-system-design": {
   "date": "2026-11-27",
   "items": [
