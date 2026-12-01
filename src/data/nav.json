@@ -58,6 +58,12 @@
      "color": "blue"
     },
     {
+     "id": "calculators",
+     "label": "All calculators",
+     "title": "All calculators",
+     "color": "amber"
+    },
+    {
      "id": "ai-landscape",
      "label": "AI · ML · DL · GenAI landscape",
      "title": "AI · ML · DL · GenAI landscape",

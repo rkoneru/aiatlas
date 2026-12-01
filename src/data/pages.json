@@ -1050,6 +1050,16 @@
   "kicker": "Start here · Reference"
  },
  {
+  "id": "calculators",
+  "title": "All calculators",
+  "navLabel": "All calculators",
+  "group": "Start here",
+  "inNav": true,
+  "accent": "amber",
+  "lead": "The Atlas has 142 calculators: 23 calculator tools for planning, budgeting and sizing, and 119 quick formula calculators on 51 pages that put a number on one idea, such as cost per request, GPU memory or reliability. Every one runs in your browser; nothing you enter is sent anywhere.",
+  "kicker": "Start here · Reference"
+ },
+ {
   "id": "data-readiness",
   "title": "Data readiness assessment",
   "navLabel": "Data readiness assessment",
