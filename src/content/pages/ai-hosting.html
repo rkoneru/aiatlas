@@ -23,7 +23,7 @@
   <p>The four reference architectures below show the same enterprise assistant (single sign-on, a front door, an app, an AI gateway, an agent runtime, models with guardrails, and retrieval over your documents) built from each platform's own services, box for box, so you can compare them directly.</p>
   <h2>AWS reference architecture</h2>
   <p>Amazon Bedrock serves the models, with cross-region inference profiles for capacity. Bedrock AgentCore runs the agent; Knowledge Bases keeps an OpenSearch Serverless index in step with documents in S3. IAM roles and PrivateLink keep calls private and keyless.</p>
-  <div data-flow="ref-aws" data-theme="soft"></div>
+  <div data-flow="ref-aws" data-theme="soft" data-3d></div>
   <h2>Azure reference architecture</h2>
   <p>Microsoft Foundry serves Azure OpenAI and other models, with Global, Data Zone or Regional deployments. API Management acts as the AI gateway with token limits per team. Entra ID managed identities replace API keys; Private Link keeps traffic on the Microsoft network.</p>
   <div data-flow="ref-azure" data-theme="soft"></div>
