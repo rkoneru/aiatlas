@@ -20,6 +20,20 @@
     <div class="card"><span class="tag" style="color:var(--gray)">On-prem</span><h3>Your own data center</h3><p><b>Models:</b> open-weight models (Llama, Mistral, Qwen, gpt-oss, Gemma and others). <b>Serving:</b> vLLM, SGLang, NVIDIA NIM or Triton on Kubernetes or OpenShift, with the NVIDIA GPU Operator. <b>Compute:</b> NVIDIA HGX or DGX B200 and B300 systems, AMD MI300X and MI355X. <b>Enterprise fit:</b> full control and air-gapped options; you own capacity planning, power, cooling and refresh cycles.</p></div>
   </div>
   <p class="muted" style="font-size:13px">Service and instance names change often; check each provider's catalogue for your region. Model availability differs by region and by deployment type.</p>
+  <p>The four reference architectures below show the same enterprise assistant (single sign-on, a front door, an app, an AI gateway, an agent runtime, models with guardrails, and retrieval over your documents) built from each platform's own services, box for box, so you can compare them directly.</p>
+  <h2>AWS reference architecture</h2>
+  <p>Amazon Bedrock serves the models, with cross-region inference profiles for capacity. Bedrock AgentCore runs the agent; Knowledge Bases keeps an OpenSearch Serverless index in step with documents in S3. IAM roles and PrivateLink keep calls private and keyless.</p>
+  <div data-flow="ref-aws" data-theme="soft"></div>
+  <h2>Azure reference architecture</h2>
+  <p>Microsoft Foundry serves Azure OpenAI and other models, with Global, Data Zone or Regional deployments. API Management acts as the AI gateway with token limits per team. Entra ID managed identities replace API keys; Private Link keeps traffic on the Microsoft network.</p>
+  <div data-flow="ref-azure" data-theme="soft"></div>
+  <h2>Google Cloud reference architecture</h2>
+  <p>Vertex AI serves Gemini and partner models; Agent Engine runs the agent with managed sessions and memory. Apigee is the AI gateway. VPC Service Controls draw a perimeter around the data and model services, and Private Service Connect keeps traffic private.</p>
+  <div data-flow="ref-gcp" data-theme="soft"></div>
+  <h2>On-premises reference architecture</h2>
+  <p>Open-weight models served by vLLM on your own GPUs, with an open-source gateway, agent framework, vector store and tracing. Everything can run air-gapped; you own patching, capacity and model updates.</p>
+  <div data-flow="ref-onprem" data-theme="soft"></div>
+  <p class="muted" style="font-size:13px">Simplified: production adds a second region, CI/CD, budgets and alerts, and evaluation. The service names are one sensible choice per platform, not the only one; the <a href="#ai-tech-stack">tech stack</a> lists alternatives.</p>
   <h2>Best practices</h2>
   <div class="grid g2">
     <div class="card"><span class="tag">Foundation</span><h3>Start from a landing zone</h3><p>Deploy AI workloads into the same governed foundation as everything else: separate accounts, subscriptions or projects for development, test and production, central logging, policies that block public endpoints, and budgets on every account. Don't let AI become shadow infrastructure.</p></div>
