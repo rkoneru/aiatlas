@@ -102,13 +102,13 @@ rep('''  <p class="muted" style="font-size:13px">Service and instance names chan
 # ---------------------------------------------------------------- hybrid architecture (tech stack)
 HYB = [
     Q('u', 10, 135, 'Users & apps', 'one entry point', 'gray', 'Apps and agents in the cloud or on-premises call models the same way.', 140, 66),
-    Q('gw', 180, 135, 'AI gateway', 'policy routing', 'purple', 'Routes each request by data classification, cost and capacity: restricted data stays on-premises, the rest may use the cloud.', 160, 66, badge='check'),
-    Q('lnk', 400, 20, 'Private connectivity', 'Direct Connect · ExpressRoute · Interconnect', 'blue', 'A private link to the cloud (AWS Direct Connect, Azure ExpressRoute or Google Cloud Interconnect), not the public internet.', 190, 62),
-    Q('cld', 660, 20, 'Cloud model APIs', 'general data', 'orange', 'Frontier models through Bedrock, Foundry or Vertex AI for data allowed to leave the building.', 160, 62),
-    Q('cg', 660, 135, 'Cloud GPUs', 'burst · training', 'amber', 'Rented GPUs for fine-tuning, batch jobs and peaks beyond on-premises capacity.', 160, 66),
-    Q('onp', 400, 250, 'On-prem models', 'restricted data', 'green', 'Open-weight models on your own GPUs for restricted or regulated data.', 190, 66),
-    Q('dat', 660, 250, 'On-prem data', 'stays in place', 'gray', 'Systems of record and sensitive documents never leave the data center.', 160, 66),
-    Q('cp', 860, 135, 'One control plane', 'identity · logs · cost', 'teal', 'One identity provider, one tracing standard, one cost report across cloud and on-premises.', 130, 66),
+    Q('gw', 165, 135, 'AI gateway', 'policy routing', 'purple', 'Routes each request by data classification, cost and capacity: restricted data stays on-premises, the rest may use the cloud.', 160, 66, badge='check'),
+    Q('lnk', 360, 20, 'Private connectivity', 'Direct Connect · ExpressRoute · Interconnect', 'blue', 'A private link to the cloud (AWS Direct Connect, Azure ExpressRoute or Google Cloud Interconnect), not the public internet.', 190, 62),
+    Q('cld', 600, 20, 'Cloud model APIs', 'general data', 'orange', 'Frontier models through Bedrock, Foundry or Vertex AI for data allowed to leave the building.', 160, 62),
+    Q('cg', 600, 135, 'Cloud GPUs', 'burst · training', 'amber', 'Rented GPUs for fine-tuning, batch jobs and peaks beyond on-premises capacity.', 160, 66),
+    Q('onp', 360, 250, 'On-prem models', 'restricted data', 'green', 'Open-weight models on your own GPUs for restricted or regulated data.', 190, 66),
+    Q('dat', 600, 250, 'On-prem data', 'stays in place', 'gray', 'Systems of record and sensitive documents never leave the data center.', 160, 66),
+    Q('cp', 820, 135, 'One control plane', 'identity · logs · cost', 'teal', 'One identity provider, one tracing standard, one cost report across cloud and on-premises.', 150, 66),
 ]
 DEFS.append("DEFS.hybrid={vb:[1000,340],title:'Hybrid AI architecture: cloud and on-premises',nodes:[" + ','.join(HYB) + "],\n edges:[E('u','gw'),E('gw','lnk',{l:'general'}),E('lnk','cld'),E('lnk','cg'),E('gw','onp',{l:'restricted'}),E('onp','dat',{bi:1}),E('cld','cp',{dash:1}),E('cg','cp',{dash:1}),E('dat','cp',{dash:1})],\n steps:[{title:'One entry point',n:['u'],e:['u>gw'],t:'Every app calls the same gateway.'},{title:'Classify and route',n:['gw'],t:'Data classification decides where a request may run.'},{title:'General data to the cloud',e:['gw>lnk','lnk>cld'],t:'Over a private link, to frontier models.'},{title:'Burst and train',e:['lnk>cg'],t:'Rent GPUs for peaks and fine-tuning.'},{title:'Restricted data stays',e:['gw>onp','onp>dat'],t:'Open-weight models next to the data.'},{title:'One control plane',e:['cld>cp','cg>cp','dat>cp'],t:'Same identity, tracing and cost reporting everywhere.'}]};")
 rep('''  <h2>Choosing</h2>
@@ -132,10 +132,10 @@ DP = [
     Q('ev', 705, 255, 'Test sets', 'real examples', 'green', 'Real questions and cases with known answers, to evaluate before launch and after every change.', 150, 62),
     Q('ai', 880, 135, 'AI use case', 'RAG · agents · ML', 'orange', 'The use case consumes the index, the tables and the test sets.', 110, 66),
 ]
-DEFS.append("DEFS.datapipe={vb:[1000,330],title:'From source systems to AI-ready data',nodes:[" + ','.join(DP) + "],\n edges:[E('src','ing'),E('ing','qa'),E('qa','prep'),E('gov','qa',{dash:1,l:'policy'}),E('prep','vec'),E('prep','ft'),E('prep','ev'),E('vec','ai'),E('ft','ai'),E('ev','ai',{dash:1,l:'evaluate'})],\n steps:[{title:'Sources',n:['src'],t:'List every source the use case needs.'},{title:'Ingest',e:['src>ing'],t:'Connectors and change capture, not one-off exports.'},{title:'Check quality',e:['ing>qa'],t:'Automated checks, reported to the owner.'},{title:'Govern',e:['gov>qa'],t:'Owner, access policy and legal basis for every dataset.'},{title:'Prepare',e:['qa>prep'],t:'Clean, de-identify, chunk and label.'},{title:'Three outputs',e:['prep>vec','prep>ft','prep>ev'],t:'A search index, clean tables and test sets.'},{title:'Feed the use case',e:['vec>ai','ft>ai','ev>ai'],t:'Test sets are as much a data deliverable as the index.'}]};")
+DEFS.append("DEFS.dataready={vb:[1000,330],title:'From source systems to AI-ready data',nodes:[" + ','.join(DP) + "],\n edges:[E('src','ing'),E('ing','qa'),E('qa','prep'),E('gov','qa',{dash:1,l:'policy'}),E('prep','vec'),E('prep','ft'),E('prep','ev'),E('vec','ai'),E('ft','ai'),E('ev','ai',{dash:1,l:'evaluate'})],\n steps:[{title:'Sources',n:['src'],t:'List every source the use case needs.'},{title:'Ingest',e:['src>ing'],t:'Connectors and change capture, not one-off exports.'},{title:'Check quality',e:['ing>qa'],t:'Automated checks, reported to the owner.'},{title:'Govern',e:['gov>qa'],t:'Owner, access policy and legal basis for every dataset.'},{title:'Prepare',e:['qa>prep'],t:'Clean, de-identify, chunk and label.'},{title:'Three outputs',e:['prep>vec','prep>ft','prep>ev'],t:'A search index, clean tables and test sets.'},{title:'Feed the use case',e:['vec>ai','ft>ai','ev>ai'],t:'Test sets are as much a data deliverable as the index.'}]};")
 rep('''  <h2>What each kind of AI needs from your data</h2>''', '''  <h2>From source to AI-ready data</h2>
   <p>The assessment above tells you whether each source is ready. This is the pipeline that keeps it ready: data flows in continuously, is checked and governed, and comes out as a search index, clean tables and test sets.</p>
-  <div data-flow="datapipe" data-theme="soft"></div>
+  <div data-flow="dataready" data-theme="soft"></div>
   <h2>What each kind of AI needs from your data</h2>''')
 
 rep('DEFS.idp={', '\n'.join(DEFS) + '\nDEFS.idp={')
