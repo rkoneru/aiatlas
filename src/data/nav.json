@@ -634,12 +634,6 @@
      "color": "orange"
     },
     {
-     "id": "certify",
-     "label": "Certification",
-     "title": "Certification",
-     "color": "green"
-    },
-    {
      "id": "ai-projects",
      "label": "AI project-building workflow",
      "title": "AI project-building workflow",
@@ -662,6 +656,12 @@
      "label": "Claude Certified Architect",
      "title": "Claude Certified Architect – Foundations",
      "color": "orange"
+    },
+    {
+     "id": "certify",
+     "label": "Atlas AI Architect certification",
+     "title": "Atlas AI Architect certification",
+     "color": "green"
     }
    ]
   },
