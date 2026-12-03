@@ -409,7 +409,7 @@ function appTabs() {
 const GROUP_ICONS: Record<string, string> = {
   'Start here': '🚀', 'Models & ML': '🧠', 'RAG & knowledge': '📚', 'Agents': '🤖', 'Protocols': '🔌',
   'Prompting & AI at work': '✍️', 'Architecture': '🏗️', 'Trust & compliance': '🛡️', 'Build & ship': '🚢',
-  'Applied AI': '🏭', 'Customer service AI': '🎧', 'FDE kit': '🧰', 'Learn & practice': '🎯',
+  'Applied AI': '🏭', 'Customer service AI': '🎧', 'FDE kit': '🧰', 'Learn & practice': '🎯', 'Certification': '🎓',
   'CAIO · Chief AI Officer': '👔', 'My pages': '⭐',
 };
 const SVG = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;

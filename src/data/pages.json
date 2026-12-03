@@ -780,6 +780,16 @@
   "kicker": "Learn · Certification"
  },
  {
+  "id": "claude-architect",
+  "title": "Claude Certified Architect – Foundations",
+  "navLabel": "Claude Certified Architect",
+  "group": "Certification",
+  "inNav": true,
+  "accent": "orange",
+  "lead": "Anthropic's certification for solution architects who design and build production applications with Claude: the Claude API, the Claude Agent SDK, Claude Code and MCP. This page maps everything on the exam to the Atlas pages that teach it: the foundations first, then the five domains in order of weight.",
+  "kicker": "Certification · Anthropic"
+ },
+ {
   "id": "maturity",
   "title": "AI & governance maturity assessment",
   "navLabel": "AI & governance maturity assessment",
@@ -1056,7 +1066,7 @@
   "group": "Start here",
   "inNav": true,
   "accent": "amber",
-  "lead": "The Atlas has 142 calculators: 23 calculator tools for planning, budgeting and sizing, and 119 quick formula calculators on 51 pages that put a number on one idea, such as cost per request, GPU memory or reliability. Every one runs in your browser; nothing you enter is sent anywhere.",
+  "lead": "The Atlas has 143 calculators: 24 calculator tools for planning, budgeting and sizing, and 119 quick formula calculators on 51 pages that put a number on one idea, such as cost per request, GPU memory or reliability. Every one runs in your browser; nothing you enter is sent anywhere.",
   "kicker": "Start here · Reference"
  },
  {

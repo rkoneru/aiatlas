@@ -1,4 +1,10 @@
 {
+ "claude-architect": {
+  "date": "2026-12-03",
+  "items": [
+   "Exam domains and weights, Claude Code features, API behaviour"
+  ]
+ },
  "ai-hosting": {
   "date": "2026-11-30",
   "items": [
