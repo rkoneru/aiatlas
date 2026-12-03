@@ -127,6 +127,9 @@ test('phone: lists the runtime draws become tiles and follow its filters (glossa
   await tiles.first().tap();
   await expect(page.locator('dialog.msheet .ms-body')).toContainText('cross-encoder');
   await page.keyboard.press('Escape');
+  // closing the sheet steps back one history entry; let that finish before typing again
+  await expect(page.locator('dialog.msheet')).toBeHidden();
+  await page.waitForFunction(() => !(history.state && history.state.atlasSheet));
   await page.locator('#glQ').fill('');
   await expect.poll(() => tiles.count()).toBeGreaterThan(250);
   expect(errors).toEqual([]);
