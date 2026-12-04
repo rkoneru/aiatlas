@@ -674,7 +674,7 @@
   "title": "My frameworks",
   "navLabel": "My frameworks",
   "group": "Architecture",
-  "inNav": true,
+  "inNav": false,
   "accent": "purple",
   "lead": "A portfolio of independent frameworks for building governed, efficient agentic systems: how agents are declared (ABL), orchestrated (TKI), routed cheaply (NEXUS, MPM), gated before they act (Risk Kernel), explained to people (AGIL), and run as one governed runtime (AXIS). Walk how they fit together.",
   "kicker": "Portfolio · Independent work"

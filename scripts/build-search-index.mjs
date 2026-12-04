@@ -13,7 +13,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto('file://' + f);
 await page.waitForTimeout(1500);
-const idx = await page.evaluate(() => {
+let idx = await page.evaluate(() => {
   // Same as secText() and navLabel() in the Atlas runtime (release 13 block).
   const secText = (sec) => { const c = sec.cloneNode(true); c.querySelectorAll('svg,script,style,.ptools,.fctl,.expmenu,select,.ask-panel').forEach((x) => x.remove());
     const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); const out = []; let n; while ((n = tw.nextNode())) out.push(n.nodeValue);
@@ -23,6 +23,8 @@ const idx = await page.evaluate(() => {
   return [...document.querySelectorAll('main>section')].map((s) => ({ id: s.id, title: navLabel(s.id), h1: (s.querySelector('h1') || {}).textContent || '', text: secText(s) }));
 });
 await browser.close();
+const HIDDEN = new Set(JSON.parse(fs.readFileSync('src/data/hidden-pages.json', 'utf8')).ids); // pages hidden for now
+idx = idx.filter((e) => !HIDDEN.has(e.id));
 fs.mkdirSync('public', { recursive: true });
 fs.writeFileSync('public/search-index.json', JSON.stringify(idx));
 console.log(`search index: ${idx.length} pages, ${(JSON.stringify(idx).length / 1024).toFixed(0)} KB`);

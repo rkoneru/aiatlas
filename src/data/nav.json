@@ -403,7 +403,8 @@
      "id": "frameworks",
      "label": "My frameworks",
      "title": "My frameworks",
-     "color": "purple"
+     "color": "purple",
+     "hidden": true
     }
    ]
   },

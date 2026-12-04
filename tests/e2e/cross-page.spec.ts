@@ -7,6 +7,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { watchErrors, PAGES } from './helpers';
 // @ts-ignore
 import { originalFile, platformScript } from '../parity-lib.mjs';
+import hidden from '../../src/data/hidden-pages.json';
 
 const ORIG = originalFile();
 const settle = (p: Page, ms = 700) => p.waitForTimeout(ms);
@@ -161,12 +162,14 @@ test('nav matches the original, minus Team mode (decision 4)', async ({ page, br
   const octx = await browser.newContext(); await octx.addInitScript(platformScript()); const o = await octx.newPage();
   await o.goto(ORIG + '#rag'); await settle(o);
   await page.goto('/rag/'); await settle(page);
-  const want = (await navText(o)).filter((x) => !x.startsWith('#team|'));
+  const HIDDEN = ['team', ...hidden.ids]; // Team mode (decision 4) + pages hidden for now
+  const want = (await navText(o)).filter((x) => !HIDDEN.some((h) => x.startsWith(`#${h}|`)));
   expect(await navText(page)).toEqual(want);
   const counts = (p: Page) => p.evaluate(() => [...document.querySelectorAll('#nav .cnt')].map((c) => c.textContent));
   const oc = await counts(o), bc = await counts(page);
-  expect(bc.filter((_, i) => i !== 12)).toEqual(oc.filter((_, i) => i !== 12)); // group 12 is "Learn & practice"
-  expect(+bc[12]!).toBe(+oc[12]! - 1);
+  // each group's count drops by the hidden pages it holds in the original
+  const less = await o.evaluate((h) => [...document.querySelectorAll('#nav .grp')].map((g) => h.filter((id) => g.querySelector(`a[href="#${id}"]`)).length), HIDDEN);
+  expect(bc.map(Number)).toEqual(oc.map((c, i) => +c! - (less[i] || 0)));
   await page.goto('/team/');
   await expect(page.locator('main > section#team')).toBeVisible();
 });

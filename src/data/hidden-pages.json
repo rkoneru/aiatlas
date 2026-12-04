@@ -1,0 +1,4 @@
+{
+  "_doc": "Pages hidden for now. A hidden page is still built at its address, but it is left out of the menu, marked noindex and left out of the sitemap and site search; links to it on other pages are shown as plain text (scripts/copy-patches.json, ids starting 'hide-'). To bring a page back, remove its id here and those patches, then rebuild.",
+  "ids": ["frameworks"]
+}

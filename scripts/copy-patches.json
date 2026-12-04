@@ -154,6 +154,42 @@
       "why": "Phase 7: the About page's existing 'tell Rakesh directly' becomes the contact link (wording unchanged). The address comes from src/data/site.json at build time.",
       "find": "or tell Rakesh directly.",
       "replace": "or <a href=\"mailto:CONTACT_EMAIL\" id=\"contact\">tell Rakesh directly</a>."
+    },
+    {
+      "id": "hide-frameworks-agents",
+      "in": "content",
+      "page": "agents",
+      "count": 1,
+      "why": "Frameworks page hidden for now (src/data/hidden-pages.json): links to it are shown as plain text or dropped.",
+      "find": " · <a href=\"#frameworks\">Risk Kernel</a>",
+      "replace": ""
+    },
+    {
+      "id": "hide-frameworks-reference-arch",
+      "in": "content",
+      "page": "reference-arch",
+      "count": 1,
+      "why": "Frameworks page hidden for now (src/data/hidden-pages.json): links to it are shown as plain text or dropped.",
+      "find": "<a href=\"#frameworks\">AXIS, an agentic OS (my frameworks)</a> · ",
+      "replace": ""
+    },
+    {
+      "id": "hide-frameworks-agent-swarms",
+      "in": "content",
+      "page": "agent-swarms",
+      "count": 1,
+      "why": "Frameworks page hidden for now (src/data/hidden-pages.json): links to it are shown as plain text or dropped.",
+      "find": " · <a href=\"#frameworks\">NEXUS routing</a>",
+      "replace": ""
+    },
+    {
+      "id": "hide-frameworks-about",
+      "in": "content",
+      "page": "about",
+      "count": 1,
+      "why": "Frameworks page hidden for now (src/data/hidden-pages.json): links to it are shown as plain text or dropped.",
+      "find": "created the <a href=\"#frameworks\">ABL and AGIL frameworks</a> described in this Atlas",
+      "replace": "created the ABL and AGIL frameworks"
     }
   ]
 }

@@ -55,7 +55,7 @@ const pins: NavItem[] = nav.querySelectorAll('.navpins a').map((a) => ({
   color: colorOf(a),
 }));
 // Decision 4: Team mode stays in the code but leaves the nav and the sitemap.
-const HIDDEN_FROM_NAV = new Set(['team']);
+const HIDDEN_FROM_NAV = new Set(['team', ...JSON.parse(fs.readFileSync('src/data/hidden-pages.json', 'utf8')).ids]); // Team mode (decision 4) + pages hidden for now
 const groups = nav.querySelectorAll('li.grp').map((li) => ({
   name: li.querySelector('.gname')!.innerHTML.trim(),
   items: li.querySelectorAll('ul a').map((a) => ({

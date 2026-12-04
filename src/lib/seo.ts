@@ -9,7 +9,8 @@ import { BASE, PAGES, pageUrl, type PageMeta } from './site';
 export const SITE_NAME = 'AI Architecture Atlas';
 export const AUTHOR = 'Rakesh';
 /** Pages kept out of search engines and the sitemap (Team mode is off, decision 4). */
-export const NOINDEX = new Set(['team']);
+import hidden from '../data/hidden-pages.json';
+export const NOINDEX = new Set(['team', ...hidden.ids]); // Team mode + pages hidden for now
 
 const SITE = (import.meta.env.SITE || 'https://example.com').replace(/\/+$/, '');
 /** Absolute URL for a site path that already includes the base. */

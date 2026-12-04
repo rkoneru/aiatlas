@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 import { PAGES, url, watchErrors } from './helpers';
+import hidden from '../../src/data/hidden-pages.json';
+const NOINDEX_IDS = new Set(['team', ...hidden.ids]); // Team mode + pages hidden for now
 
 const SITE = 'https://example.com'; // PUBLIC_SITE_URL default for local builds
 const pageUrl = (id: string) => (id === 'overview' ? '/' : `/${id}/`);
@@ -30,7 +32,7 @@ test('every page has its title, description, canonical, share tags and JSON-LD',
     if (attr(/<meta name="twitter:card" content="([^"]*)"/) !== 'summary_large_image') problems.push(`${p.id}: twitter:card`);
     if (attr(/<meta name="twitter:image" content="([^"]*)"/) !== img) problems.push(`${p.id}: twitter:image`);
     const noindex = /<meta name="robots" content="noindex"/.test(head);
-    if (noindex !== (p.id === 'team')) problems.push(`${p.id}: noindex=${noindex}`);
+    if (noindex !== NOINDEX_IDS.has(p.id)) problems.push(`${p.id}: noindex=${noindex}`);
     const ld = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const main = ld[0];
     if (!main || main['@type'] !== (p.id === 'overview' ? 'WebPage' : 'Article')) problems.push(`${p.id}: JSON-LD type`);
@@ -55,8 +57,8 @@ test('sitemap lists every indexable page with review dates; robots points to it'
   const xml = await (await request.get('/sitemap.xml')).text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locs.length).toBe(PAGES.length - 1);
-  expect(locs).not.toContain(`${SITE}/team/`);
-  for (const p of PAGES.filter((x) => x.id !== 'team')) expect(locs).toContain(SITE + pageUrl(p.id));
+  for (const id of NOINDEX_IDS) expect(locs).not.toContain(SITE + pageUrl(id));
+  for (const p of PAGES.filter((x) => !NOINDEX_IDS.has(x.id))) expect(locs).toContain(SITE + pageUrl(p.id));
   for (const [id, r] of Object.entries(REVIEW)) expect(xml).toContain(`<loc>${SITE}${pageUrl(id)}</loc><lastmod>${r.date}</lastmod>`);
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
