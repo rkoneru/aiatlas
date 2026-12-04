@@ -1,0 +1,110 @@
+
+  <span class="kicker">Models &amp; ML · Roadmap stage 3</span>
+  <h1>Data analysis for AI</h1>
+  <p class="lead">The third stage of the <a href="#roadmaps">AI engineer roadmap</a>, about <b>2–4 weeks</b>. Before any model, you need to load data, clean it, look at it and say what it shows. Learn <b>NumPy</b> for fast arrays, <b>Pandas</b> for tables, <b>data cleaning</b>, <b>visualization</b> with Matplotlib, Seaborn and Plotly, and <b>exploratory data analysis</b> (EDA). Walk one dataset from raw file to findings.</p>
+  <div data-flow="edaflow" data-theme="soft"></div>
+  <h2>Week-by-week plan</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Week</th><th>Learn</th><th>Practice</th><th>Done when</th></tr>
+    <tr><td><b>1</b></td><td>NumPy: arrays, dtypes, vectorization, broadcasting, axes; Jupyter notebooks</td><td>Rewrite three Python loops as array operations; time both</td><td>You reach for array operations before loops</td></tr>
+    <tr><td><b>2</b></td><td>Pandas: loading, selecting, filtering, groupby, merge, pivot, dates</td><td>Answer twenty questions about one real dataset</td><td>You can join two tables and summarize by group without looking it up</td></tr>
+    <tr><td><b>3</b></td><td>Cleaning and visualization: missing values, duplicates, outliers, types; Matplotlib, Seaborn, Plotly</td><td>Clean a messy dataset and chart what changed</td><td>Every cleaning step is in code and can be re-run</td></tr>
+    <tr><td><b>4</b> (optional)</td><td>EDA end to end, and presenting findings</td><td>A notebook and a one-page summary of five findings</td><td>Someone else can follow your notebook and agree with your conclusions</td></tr>
+  </table></div>
+  <h2>NumPy</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Why it matters</h3><p>NumPy arrays hold numbers of one type in one block of memory, and operations on them run in compiled code: often 10 to 100 times faster than a Python loop. Every ML library builds on the same ideas, and PyTorch tensors behave almost the same way.</p></div>
+    <div class="card"><h3>What to learn</h3><ul style="margin:0;padding-left:18px"><li>Creating arrays; shapes and <b>dtypes</b></li><li>Indexing, slicing and boolean masks</li><li><b>Vectorization</b>: whole-array operations instead of loops</li><li><b>Broadcasting</b>: combining arrays of different shapes</li><li>Aggregations along an <b>axis</b>; reshaping; random numbers; matrix multiplication</li></ul></div>
+  </div>
+  <pre class="code">import numpy as np
+
+scores = np.array([[0.2, 0.9, 0.4],
+                   [0.7, 0.1, 0.8]])          # shape (2, 3)
+weights = np.array([0.5, 0.3, 0.2])           # shape (3,)
+
+weighted = scores * weights                    # broadcasting: (2, 3) * (3,)
+row_totals = weighted.sum(axis=1)              # one total per row
+best = scores.argmax(axis=1)                   # index of the top score per row
+normalized = (scores - scores.mean()) / scores.std()</pre>
+  <h2>Pandas</h2>
+  <div class="grid g2">
+    <div class="card"><h3>What to learn</h3><ul style="margin:0;padding-left:18px"><li><code>DataFrame</code> and <code>Series</code>; reading CSV, Excel, Parquet and SQL</li><li>Selecting with <code>loc</code> and <code>iloc</code>; filtering with conditions</li><li><code>groupby</code> with aggregations; <code>merge</code>; <code>pivot_table</code></li><li>Dates: parsing, time zones, <code>resample</code></li><li>Text columns with the <code>.str</code> methods</li></ul></div>
+    <div class="card"><h3>Habits</h3><ul style="margin:0;padding-left:18px"><li>Avoid looping over rows; use column operations</li><li>Set dtypes on load (categories, dates, nullable integers) to save memory and catch errors</li><li>Prefer Parquet to CSV for anything you'll reload</li><li>Chain steps into one readable pipeline, and keep the raw data untouched</li><li>For data bigger than memory, look at Polars or DuckDB</li></ul></div>
+  </div>
+  <pre class="code">import pandas as pd
+
+orders = pd.read_csv("orders.csv", parse_dates=["ordered_at"],
+                     dtype={"country": "category"})
+customers = pd.read_parquet("customers.parquet")
+
+monthly = (
+    orders
+    .merge(customers, on="customer_id", how="left", validate="many_to_one")
+    .assign(month=lambda d: d["ordered_at"].dt.to_period("M"))
+    .groupby(["month", "segment"], observed=True)
+    .agg(revenue=("amount", "sum"), orders=("order_id", "nunique"))
+    .reset_index()
+)</pre>
+  <h3>How much memory will it take?</h3>
+  <div class="card">
+    <div class="ctlrow" style="margin-top:0">
+      <label>Rows <input type="number" id="dmR" value="1000000" min="1"></label>
+      <label>Numeric columns <input type="number" id="dmN" value="10" min="0"></label>
+      <label>Numeric type <select id="dmB"><option value="8" selected>64-bit (default)</option><option value="4">32-bit</option><option value="1">8-bit or boolean</option></select></label>
+      <label>Text columns <input type="number" id="dmS" value="3" min="0"></label>
+      <label>Average text length <input type="number" id="dmL" value="12" min="1"></label>
+      <label>Distinct values per text column <input type="number" id="dmU" value="50" min="1"></label>
+    </div>
+    <div id="dmOut"></div>
+    <p class="muted" style="margin:6px 0 0;font-size:13px">Approximate: a Python string object costs about 49 bytes plus one byte per ASCII character, plus an 8-byte pointer per cell. Check real usage with <code>df.memory_usage(deep=True)</code>.</p>
+  </div>
+  <h2>Data cleaning</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Problem</th><th>Find it</th><th>Typical fix</th></tr>
+    <tr><td><b>Missing values</b></td><td><code>isna().mean()</code> per column</td><td>Drop, fill with a sensible value, or add a "was missing" flag; never fill silently</td></tr>
+    <tr><td><b>Duplicates</b></td><td><code>duplicated()</code> on the key columns</td><td>Keep the latest or merge; ask why they exist</td></tr>
+    <tr><td><b>Wrong types</b></td><td><code>dtypes</code>; numbers stored as text</td><td>Convert with <code>to_numeric</code> / <code>to_datetime</code>, flagging failures</td></tr>
+    <tr><td><b>Inconsistent categories</b></td><td><code>value_counts()</code></td><td>Normalize case and spacing; map synonyms ("UK", "U.K.", "United Kingdom")</td></tr>
+    <tr><td><b>Outliers</b></td><td>Box plots; values beyond 1.5 × the interquartile range</td><td>Check whether they're errors or real; cap, remove or keep with a note</td></tr>
+    <tr><td><b>Dates and time zones</b></td><td>Mixed formats; times without a zone</td><td>Parse explicitly; store in UTC</td></tr>
+    <tr><td><b>Leakage</b></td><td>Columns that would only be known after the outcome</td><td>Remove them before modelling</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Keep every step in code, in order, so the cleaning can be re-run on new data. See <a href="#data-readiness">Data readiness</a> for checking sources before a project.</p>
+  <h2>Visualization</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Question</th><th>Chart</th></tr>
+    <tr><td>How is one variable distributed?</td><td>Histogram, box plot</td></tr>
+    <tr><td>How do two numbers relate?</td><td>Scatter plot (with a trend line)</td></tr>
+    <tr><td>How does something change over time?</td><td>Line chart</td></tr>
+    <tr><td>How do groups compare?</td><td>Bar chart (sorted), box plots side by side</td></tr>
+    <tr><td>How do many numbers correlate?</td><td>Correlation heatmap</td></tr>
+    <tr><td>What share is each part?</td><td>Stacked bar; a pie chart only for two or three parts</td></tr>
+  </table></div>
+  <div class="grid g3">
+    <div class="card"><span class="tag" style="color:var(--blue)">Matplotlib</span><h3>Full control</h3><p>The foundation the others build on. Use it to fine-tune any chart for a report.</p></div>
+    <div class="card"><span class="tag" style="color:var(--teal)">Seaborn</span><h3>Statistical charts, fast</h3><p>Distributions, relationships and groups in one line, straight from a DataFrame.</p></div>
+    <div class="card"><span class="tag" style="color:var(--purple)">Plotly</span><h3>Interactive</h3><p>Hover, zoom and filter, for notebooks, dashboards and sharing in a browser.</p></div>
+  </div>
+  <pre class="code">import matplotlib.pyplot as plt
+import seaborn as sns
+import plotly.express as px
+
+sns.histplot(data=orders, x="amount", hue="segment", log_scale=True)   # distribution
+plt.title("Order value by segment"); plt.show()
+
+fig = px.line(monthly, x=monthly["month"].astype(str), y="revenue",
+              color="segment", title="Monthly revenue")                    # interactive trend
+fig.show()</pre>
+  <h2>Exploratory data analysis</h2>
+  <div class="grid g2">
+    <div class="card"><h3>EDA checklist</h3><ol style="margin:0;padding-left:20px"><li>Shape, columns and types: does it match what you were told?</li><li>Missing values and duplicates</li><li>Each column's distribution, and the outliers</li><li>The target or outcome you care about: its balance and its drivers</li><li>Relationships between columns; correlations</li><li>Changes over time; differences between segments</li><li>Write down every finding and every question</li></ol></div>
+    <div class="card"><h3>Good EDA</h3><ul style="margin:0;padding-left:18px"><li>Start from questions, and write hypotheses before you look</li><li>Check surprising results against the raw rows</li><li>Correlation is not cause: say what could explain a pattern</li><li>Show a few clear charts with plain titles that state the finding</li><li>End with what to do next: fix the data, collect more, or build a model</li></ul></div>
+  </div>
+  <h2>Practice projects</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Sales analysis</h3><p>A public retail or e-commerce dataset: clean it, find the best and worst products and months, and explain the trend in five charts.</p></div>
+    <div class="card"><h3>Support tickets</h3><p>Ticket volumes, resolution times and categories: where are the delays? A good warm-up for <a href="#cx-metrics">contact-center metrics</a>.</p></div>
+    <div class="card"><h3>Before the model</h3><p>Take a classic ML dataset (house prices, churn, Titanic), do a full EDA and list the features you'd build. Then move to <a href="#ml-basics">ML fundamentals</a>.</p></div>
+  </div>
+  <div class="callout"><b>Ready for the next stage when you can:</b> load any table into Pandas and clean it in a re-runnable script; summarize and join tables without loops; pick the right chart for a question; and write up an EDA that someone else can follow. Next: <a href="#ml-basics">Machine learning</a>.</div>
+  <p class="muted" style="font-size:13px">Go deeper: the <a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy beginner's guide</a>, the <a href="https://pandas.pydata.org/docs/user_guide/index.html">pandas user guide</a>, the <a href="https://seaborn.pydata.org/tutorial.html">seaborn tutorial</a> and the <a href="https://plotly.com/python/">Plotly Python docs</a>.</p>

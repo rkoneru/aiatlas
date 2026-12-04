@@ -1,0 +1,107 @@
+
+  <span class="kicker">Models &amp; ML · Roadmap stage 1</span>
+  <h1>Programming fundamentals for AI</h1>
+  <p class="lead">The first stage of the <a href="#roadmaps">AI engineer roadmap</a>, about <b>2–4 weeks</b>. You need enough programming to read and write the code every later stage uses: <b>Python</b>, a little <b>object-oriented design</b>, the <b>data structures and algorithms</b> that decide whether code is fast, <b>Git and GitHub</b> to keep and share your work, and enough <b>SQL</b> to get data out of a database. Walk the stage from first script to first project.</p>
+  <div data-flow="progpath" data-theme="soft"></div>
+  <h2>Week-by-week plan</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Week</th><th>Learn</th><th>Practice</th><th>Done when</th></tr>
+    <tr><td><b>1</b></td><td>Python basics: types, control flow, functions, files, errors, virtual environments</td><td>Small scripts: a file renamer, a CSV summarizer</td><td>You can write a 50-line script without copying from a tutorial</td></tr>
+    <tr><td><b>2</b></td><td>Data structures, complexity, OOP: classes, dataclasses, composition</td><td>Rewrite a slow script with the right structure; model a small domain with classes</td><td>You can say why a dict lookup beats a list search</td></tr>
+    <tr><td><b>3</b></td><td>Git and GitHub: commits, branches, pull requests; SQL: select, filter, group, join</td><td>Put every exercise in a repository; answer ten questions about a sample database</td><td>You open a pull request and write a three-table join</td></tr>
+    <tr><td><b>4</b> (optional)</td><td>Algorithms that matter for AI: hashing, heaps, graphs, recursion; testing with pytest</td><td>A first project, tested and on GitHub</td><td>Someone else can clone and run it from the README</td></tr>
+  </table></div>
+  <h2>Python basics</h2>
+  <div class="grid g2">
+    <div class="card"><h3>The core</h3><ul style="margin:0;padding-left:18px"><li>Types: int, float, str, bool, None; lists, tuples, dicts, sets</li><li>Control flow: if, for, while; comprehensions</li><li>Functions: arguments, defaults, return values, scope</li><li>Files and JSON; error handling with try / except</li><li>Modules and packages; the standard library (pathlib, json, csv, collections, itertools)</li></ul></div>
+    <div class="card"><h3>Habits that pay off in AI work</h3><ul style="margin:0;padding-left:18px"><li>One <b>virtual environment</b> per project, with dependencies pinned in a file</li><li><b>Type hints</b>: they document your code and let tools catch mistakes</li><li>Read data in streams, not all at once, when files are large</li><li>Keep secrets such as API keys in environment variables, never in code</li><li>Format and lint automatically (for example ruff)</li></ul></div>
+  </div>
+  <pre class="code">import json
+from collections import Counter
+from pathlib import Path
+
+def top_words(path: Path, n: int = 5) -&gt; list[tuple[str, int]]:
+    """The n most common words in a text file."""
+    words = path.read_text(encoding="utf-8").lower().split()
+    return Counter(words).most_common(n)
+
+if __name__ == "__main__":
+    result = top_words(Path("notes.txt"))
+    print(json.dumps(result, indent=2))</pre>
+  <h2>Object-oriented programming</h2>
+  <div class="grid g2">
+    <div class="card"><h3>What you need</h3><p>Classes bundle data with the functions that act on it. In AI code you'll mostly meet them as <b>model wrappers</b>, <b>tool definitions</b>, <b>configuration objects</b> and framework base classes (a PyTorch <code>nn.Module</code>, a scikit-learn estimator). Learn classes and methods, <code>__init__</code>, properties, <b>dataclasses</b> for plain data, and inheritance.</p></div>
+    <div class="card"><h3>Keep it light</h3><p>Prefer <b>composition</b> (an object holds others) over deep inheritance trees, plain functions where no state is needed, and dataclasses or typed dictionaries for records. Most data and ML code is a pipeline of functions with a few small classes, not a class hierarchy.</p></div>
+  </div>
+  <pre class="code">from dataclasses import dataclass
+
+@dataclass
+class Document:
+    id: str
+    text: str
+    source: str
+
+class Retriever:
+    def __init__(self, docs: list[Document]):
+        self.docs = {d.id: d for d in docs}   # dict: lookup by id in constant time
+
+    def search(self, query: str, k: int = 3) -&gt; list[Document]:
+        hits = [d for d in self.docs.values() if query.lower() in d.text.lower()]
+        return hits[:k]</pre>
+  <h2>Data structures &amp; algorithms</h2>
+  <p>The right structure turns an hour into a second. Know what each operation costs, written in <b>Big-O</b> notation: how the work grows as the data grows.</p>
+  <div class="card tablewrap"><table>
+    <tr><th>Structure</th><th>Look up / check membership</th><th>Add</th><th>Use it for</th></tr>
+    <tr><td><b>list</b></td><td>O(n) search; O(1) by index</td><td>O(1) at the end</td><td>Ordered items, batches</td></tr>
+    <tr><td><b>dict</b></td><td>O(1) by key</td><td>O(1)</td><td>Lookups, counting, caches, ids to records</td></tr>
+    <tr><td><b>set</b></td><td>O(1)</td><td>O(1)</td><td>De-duplicating, "have I seen this?"</td></tr>
+    <tr><td><b>deque</b></td><td>O(n)</td><td>O(1) at either end</td><td>Queues, sliding windows, breadth-first search</td></tr>
+    <tr><td><b>heap</b> (heapq)</td><td>O(1) smallest</td><td>O(log n)</td><td>Top-k results, priority queues, schedulers</td></tr>
+  </table></div>
+  <div class="grid g2">
+    <div class="card"><h3>Algorithms you'll actually use</h3><ul style="margin:0;padding-left:18px"><li><b>Sorting</b> and <b>binary search</b> (O(n log n), then O(log n) lookups)</li><li><b>Hashing</b>: de-duplicating documents, caching results</li><li><b>Top-k with a heap</b>: the best k of millions of scores without sorting them all</li><li><b>Graphs</b>: breadth-first and depth-first search, for dependencies, knowledge graphs and agent plans</li><li><b>Recursion</b> and <b>dynamic programming</b>: edit distance, sequence alignment</li></ul></div>
+    <div class="card"><h3>How to practise</h3><p>Solve a few problems a week on arrays, hashing, two pointers, stacks, trees and graphs. Time yourself, then read other solutions. For AI work, care more about choosing the right structure and spotting an accidental O(n²) loop than about puzzle tricks. Then learn to replace Python loops with <a href="#data-analysis">NumPy and Pandas</a> operations.</p></div>
+  </div>
+  <h3>How long will it take?</h3>
+  <div class="card">
+    <div class="ctlrow" style="margin-top:0">
+      <label>Items (n) <input type="number" id="boN" value="1000000" min="1"></label>
+      <label>Algorithm <select id="boC"><option value="1">O(1): dict lookup</option><option value="log">O(log n): binary search</option><option value="n">O(n): one loop</option><option value="nlogn" selected>O(n log n): sort</option><option value="n2">O(n²): loop in a loop</option><option value="n3">O(n³): three nested loops</option></select></label>
+      <label>Speed <select id="boS"><option value="1e7" selected>Python loop: about 10 million steps/s</option><option value="1e9">NumPy or C: about 1 billion steps/s</option></select></label>
+    </div>
+    <div id="boOut"></div>
+  </div>
+  <h2>Git &amp; GitHub</h2>
+  <div class="grid g2">
+    <div class="card"><h3>The everyday workflow</h3><ol style="margin:0;padding-left:20px"><li>Clone the repository, or <code>git init</code> a new one</li><li>Create a branch for each change</li><li>Commit small steps with clear messages</li><li>Push, and open a pull request on GitHub</li><li>Review, let the checks run, merge</li></ol><p style="margin:10px 0 0">Also learn to read <code>git status</code> and <code>git diff</code>, undo a change, and resolve a merge conflict.</p></div>
+    <div class="card"><h3>For AI projects</h3><ul style="margin:0;padding-left:18px"><li>A <code>.gitignore</code> for data, model weights, notebooks' outputs and <code>.env</code> files: never commit secrets or large files</li><li>Large files and datasets in object storage or a data versioning tool, not in Git</li><li>A README that says how to install, run and test</li><li>GitHub Actions to run tests on every pull request</li></ul></div>
+  </div>
+  <pre class="code">git switch -c add-retriever        # new branch
+git add retriever.py tests/         # stage the change
+git commit -m "Add keyword retriever with tests"
+git push -u origin add-retriever    # then open a pull request on GitHub</pre>
+  <h2>SQL basics</h2>
+  <div class="grid g2">
+    <div class="card"><h3>What to learn</h3><ul style="margin:0;padding-left:18px"><li><code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code></li><li><code>GROUP BY</code> with <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>; <code>HAVING</code></li><li><code>JOIN</code>: inner and left joins, and what happens to unmatched rows</li><li>Subqueries and common table expressions (<code>WITH</code>)</li><li>Window functions: running totals, ranking, previous row</li></ul></div>
+    <div class="card"><h3>Where SQL shows up in AI</h3><p>Pulling training and evaluation data, building feature tables, logging model outputs, checking an AI system's results against the source of truth, and text-to-SQL agents whose queries you'll need to read and verify. PostgreSQL with the pgvector extension also stores embeddings for <a href="#vector-search">vector search</a>.</p></div>
+  </div>
+  <pre class="code">-- Customers with the most support tickets last month, and their latest ticket date
+WITH recent AS (
+  SELECT customer_id, created_at
+  FROM tickets
+  WHERE created_at &gt;= DATE '2026-11-01' AND created_at &lt; DATE '2026-12-01'
+)
+SELECT c.name, COUNT(*) AS tickets, MAX(r.created_at) AS latest
+FROM recent r
+JOIN customers c ON c.id = r.customer_id
+GROUP BY c.name
+ORDER BY tickets DESC
+LIMIT 10;</pre>
+  <h2>Practice projects</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Log analyzer</h3><p>Read a large log file line by line, count errors by type and hour with dictionaries, write a JSON report. Add tests.</p></div>
+    <div class="card"><h3>Book tracker</h3><p>Classes for books and readers, data in SQLite, a small command-line interface. Queries for "most read this month" and "unread by genre".</p></div>
+    <div class="card"><h3>Document de-duplicator</h3><p>Hash every file in a folder to find duplicates, then use a set of word shingles to find near-duplicates. Compare the speed of a list and a set.</p></div>
+  </div>
+  <div class="callout"><b>Ready for the next stage when you can:</b> write and test a small Python program on your own; pick a data structure and say what it costs; use branches and pull requests; and write a query with a join and a group by. Next: <a href="#roadmaps">Mathematics for AI</a>, then <a href="#data-analysis">Data analysis</a>.</div>
+  <p class="muted" style="font-size:13px">Go deeper: the <a href="https://docs.python.org/3/tutorial/">Python tutorial</a>, the <a href="https://git-scm.com/book/en/v2">Pro Git book</a> and the <a href="https://www.postgresql.org/docs/current/tutorial.html">PostgreSQL tutorial</a>.</p>

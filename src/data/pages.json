@@ -410,6 +410,26 @@
   "kicker": "🛠 Workbench"
  },
  {
+  "id": "prog-fundamentals",
+  "title": "Programming fundamentals for AI",
+  "navLabel": "Programming fundamentals for AI",
+  "group": "Models & ML",
+  "inNav": true,
+  "accent": "blue",
+  "lead": "The first stage of the AI engineer roadmap, about 2–4 weeks. You need enough programming to read and write the code every later stage uses: Python, a little object-oriented design, the data structures and algorithms that decide whether code is fast, Git and GitHub to keep and share your work, and enough SQL to get data out of a database. Walk the stage from first script to first project.",
+  "kicker": "Models & ML · Roadmap stage 1"
+ },
+ {
+  "id": "data-analysis",
+  "title": "Data analysis for AI",
+  "navLabel": "Data analysis for AI",
+  "group": "Models & ML",
+  "inNav": true,
+  "accent": "green",
+  "lead": "The third stage of the AI engineer roadmap, about 2–4 weeks. Before any model, you need to load data, clean it, look at it and say what it shows. Learn NumPy for fast arrays, Pandas for tables, data cleaning, visualization with Matplotlib, Seaborn and Plotly, and exploratory data analysis (EDA). Walk one dataset from raw file to findings.",
+  "kicker": "Models & ML · Roadmap stage 3"
+ },
+ {
   "id": "ml-basics",
   "title": "ML fundamentals",
   "navLabel": "ML fundamentals",
@@ -1066,7 +1086,7 @@
   "group": "Start here",
   "inNav": true,
   "accent": "amber",
-  "lead": "The Atlas has 143 calculators: 24 calculator tools for planning, budgeting and sizing, and 119 quick formula calculators on 51 pages that put a number on one idea, such as cost per request, GPU memory or reliability. Every one runs in your browser; nothing you enter is sent anywhere.",
+  "lead": "The Atlas has 145 calculators: 24 calculator tools for planning, budgeting and sizing, and 121 quick formula calculators on 53 pages that put a number on one idea, such as cost per request, GPU memory or reliability. Every one runs in your browser; nothing you enter is sent anywhere.",
   "kicker": "Start here · Reference"
  },
  {

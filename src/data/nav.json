@@ -87,6 +87,18 @@
    "name": "Models &amp; ML",
    "items": [
     {
+     "id": "prog-fundamentals",
+     "label": "Programming fundamentals for AI",
+     "title": "Programming fundamentals for AI",
+     "color": "blue"
+    },
+    {
+     "id": "data-analysis",
+     "label": "Data analysis for AI",
+     "title": "Data analysis for AI",
+     "color": "green"
+    },
+    {
      "id": "ml-basics",
      "label": "ML fundamentals",
      "title": "ML fundamentals",
