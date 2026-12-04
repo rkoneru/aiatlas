@@ -48,3 +48,11 @@
     <div class="card"><h3>Agent–UI protocols</h3><p>Open protocols such as <b>AG-UI</b> (an event stream between an agent back end and a front end) and <b>A2UI</b> (declarative UI an agent can send safely) mean front ends don't have to be rebuilt for each framework.</p></div>
     <div class="card"><h3>Approval screens</h3><p>For risky actions, show the exact action, the data it touches and the identity it runs as, with approve, edit and reject. Log the decision with the trace.</p></div>
   </div>
+  <h2>AgentOps: running agents in production</h2>
+  <p>Most agent deployments are real but still limited: Dynatrace reports that half of agentic projects run in production for narrow uses and 23% run enterprise-wide, and BCG estimates agents now deliver 22% of AI value, up from 17% a year earlier (<a href="https://www.firecrawl.dev/blog/agentic-ai-trends">Firecrawl</a>, <a href="https://www.aoyii.com/ai-trends-2026/">aoyii</a>). The work has moved from building agents to handling their failures.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Monitoring</h3><p>Trace every run: steps, tool calls, tokens, cost and outcome. Alert on loops, cost spikes and rising failure rates. See <a href="#llmops">ADLC &amp; LLMOps</a>.</p></div>
+    <div class="card"><h3>Guardrails</h3><p>Limits on what an agent may do, checks on what goes in and out, and approval for risky actions. See <a href="#guardrails">AI guardrails</a> and <a href="#hitl-controls">Human-in-the-loop controls</a>.</p></div>
+    <div class="card"><h3>Rollback</h3><p>Make actions reversible where possible, keep the previous version of anything an agent changes, and have a kill switch that hands work back to people.</p></div>
+    <div class="card"><h3>Audit</h3><p>An immutable record of each decision: prompt, data, tools and output, replayable after an incident. See <a href="#agent-evals">Agent evaluation</a>.</p></div>
+  </div>

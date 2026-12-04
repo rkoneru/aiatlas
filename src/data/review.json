@@ -1,4 +1,10 @@
 {
+ "ai-landscape": {
+  "date": "2026-12-04",
+  "items": [
+   "Concepts that matter most: adoption figures, protocols, research directions"
+  ]
+ },
  "claude-architect": {
   "date": "2026-12-03",
   "items": [
@@ -169,12 +175,6 @@
   "items": [
    "Roles and market",
    "Learning resources"
-  ]
- },
- "ai-landscape": {
-  "date": "2026-11-20",
-  "items": [
-   "Landscape and named products"
   ]
  },
  "agent-kit": {
