@@ -7,7 +7,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { watchErrors, PAGES } from './helpers';
 // @ts-ignore
 import { originalFile, platformScript } from '../parity-lib.mjs';
-import hidden from '../../src/data/hidden-pages.json';
+import fs from 'node:fs';
+const hidden: { ids: string[] } = JSON.parse(fs.readFileSync('src/data/hidden-pages.json', 'utf8'));
 
 const ORIG = originalFile();
 const settle = (p: Page, ms = 700) => p.waitForTimeout(ms);

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 import { PAGES, url, watchErrors } from './helpers';
-import hidden from '../../src/data/hidden-pages.json';
+const hidden: { ids: string[] } = JSON.parse(fs.readFileSync('src/data/hidden-pages.json', 'utf8'));
 const NOINDEX_IDS = new Set(['team', ...hidden.ids]); // Team mode + pages hidden for now
 
 const SITE = 'https://example.com'; // PUBLIC_SITE_URL default for local builds
@@ -56,7 +56,7 @@ test('share images exist for every page at 1200×630', async () => {
 test('sitemap lists every indexable page with review dates; robots points to it', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs.length).toBe(PAGES.length - 1);
+  expect(locs.length).toBe(PAGES.length - NOINDEX_IDS.size);
   for (const id of NOINDEX_IDS) expect(locs).not.toContain(SITE + pageUrl(id));
   for (const p of PAGES.filter((x) => !NOINDEX_IDS.has(x.id))) expect(locs).toContain(SITE + pageUrl(p.id));
   for (const [id, r] of Object.entries(REVIEW)) expect(xml).toContain(`<loc>${SITE}${pageUrl(id)}</loc><lastmod>${r.date}</lastmod>`);
