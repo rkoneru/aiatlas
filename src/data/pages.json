@@ -380,6 +380,16 @@
   "kicker": "Career"
  },
  {
+  "id": "ai-prd",
+  "title": "AI PRD template: the 4D method",
+  "navLabel": "AI PRD template (4D)",
+  "group": "Applied AI",
+  "inNav": true,
+  "accent": "blue",
+  "lead": "A product requirements document for an AI feature has to cover what a normal PRD covers, plus the things that make AI different: the prompt, the data, how quality is measured and how the system is watched after launch. The 4D method splits it into four phases: Discovery, Design, Develop and Deploy. Walk the phases, then copy the template.",
+  "kicker": "Applied AI · Product management"
+ },
+ {
   "id": "prompt-eng",
   "title": "Prompt engineering: the complete guide",
   "navLabel": "Prompt engineering guide",

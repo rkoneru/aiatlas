@@ -1,1143 +1,1143 @@
 {
- "statements": 422,
+ "statements": 425,
  "fullFileErrors": {},
  "failingStatements": [
   {
    "stmt": 61,
-   "line": 5797,
+   "line": 5964,
    "head": "function ontoV(){const i=+document.getElementById('ov').value,v=OV[i];document.getElementB",
    "msgs": [
     "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "ontology"
    ]
   },
   {
-   "stmt": 209,
-   "line": 7073,
+   "stmt": 211,
+   "line": 7255,
    "head": "function renderStates(cur){const box=document.getElementById('a2astates');const ci=stateOr",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "a2a"
    ]
   },
   {
-   "stmt": 212,
-   "line": 7079,
+   "stmt": 214,
+   "line": 7261,
    "head": "function pickRole(i){const r=ROLES[i];[...rt.children].forEach((b,j)=>b.classList.toggle('",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "mcp"
    ]
   },
   {
-   "stmt": 213,
-   "line": 7082,
+   "stmt": 215,
+   "line": 7264,
    "head": "ROLES.forEach((r,i)=>{const b=document.createElement('button');b.className='tab';b.textCon",
    "msgs": [
     "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "mcp"
    ]
   },
   {
-   "stmt": 216,
-   "line": 7087,
+   "stmt": 218,
+   "line": 7269,
    "head": "function pickPat(i){[...pt.children].forEach((b,j)=>b.classList.toggle('on',i===j));FLOWS.",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "patterns"
    ]
   },
   {
-   "stmt": 217,
-   "line": 7088,
+   "stmt": 219,
+   "line": 7270,
    "head": "PATS.forEach((p,i)=>{const b=document.createElement('button');b.className='tab';b.textCont",
    "msgs": [
     "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
-   "okOn": [
-    "patterns"
-   ]
-  },
-  {
-   "stmt": 220,
-   "line": 7091,
-   "head": "document.getElementById('pattable').innerHTML='<tr><th></th>'+PATS.map(p=>`<th style=\"colo",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "patterns"
    ]
   },
   {
    "stmt": 222,
-   "line": 7105,
-   "head": "function rag(){const k=+rk.value,useR=rro.checked,thr=rt2.value/100;rkv.textContent=k;rtv.",
+   "line": 7273,
+   "head": "document.getElementById('pattable').innerHTML='<tr><th></th>'+PATS.map(p=>`<th style=\"colo",
    "msgs": [
-    "Cannot read properties of null (reading 'value')"
+    "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "rag"
+    "patterns"
    ]
   },
   {
    "stmt": 224,
-   "line": 7115,
-   "head": "[rk,rro,rt2].forEach(x=>x.oninput=rag);",
+   "line": 7287,
+   "head": "function rag(){const k=+rk.value,useR=rro.checked,thr=rt2.value/100;rkv.textContent=k;rtv.",
    "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
+    "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag"
    ]
   },
   {
-   "stmt": 229,
-   "line": 7121,
+   "stmt": 226,
+   "line": 7297,
+   "head": "[rk,rro,rt2].forEach(x=>x.oninput=rag);",
+   "msgs": [
+    "Cannot set properties of null (setting 'oninput')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "rag"
+   ]
+  },
+  {
+   "stmt": 231,
+   "line": 7303,
    "head": "function auto(){const L=+al.value;document.getElementById('alv').textContent=L+' · '+LV[L]",
    "msgs": [
     "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "agents"
    ]
   },
   {
-   "stmt": 230,
-   "line": 7125,
+   "stmt": 232,
+   "line": 7307,
    "head": "al.oninput=auto;",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "agents"
    ]
   },
   {
-   "stmt": 233,
-   "line": 7129,
+   "stmt": 235,
+   "line": 7311,
    "head": "function mcalc(){document.getElementById('mmv').textContent=mm.value;document.getElementBy",
    "msgs": [
     "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "mcp"
    ]
   },
   {
-   "stmt": 234,
-   "line": 7130,
+   "stmt": 236,
+   "line": 7312,
    "head": "mm.oninput=mn.oninput=mcalc;",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "mcp"
    ]
   },
   {
-   "stmt": 237,
-   "line": 7134,
+   "stmt": 239,
+   "line": 7316,
    "head": "function loop(){const bar=+lq.value,mx=+li.value,q0=+l0.value;lqv.textContent=bar;liv.text",
    "msgs": [
     "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "patterns"
    ]
   },
   {
-   "stmt": 239,
-   "line": 7141,
+   "stmt": 241,
+   "line": 7323,
    "head": "[lq,li,l0].forEach(x=>x.oninput=loop);",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
-   "okOn": [
-    "patterns"
-   ]
-  },
-  {
-   "stmt": 240,
-   "line": 7141,
-   "head": "document.getElementById('lrun').onclick=loop;",
-   "msgs": [
-    "Cannot set properties of null (setting 'onclick')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "patterns"
    ]
   },
   {
    "stmt": 242,
-   "line": 7144,
-   "head": "function choose(){const a=q1.checked,b=q2.checked,c=q3.checked;let rec,why; if(c){rec='G",
+   "line": 7323,
+   "head": "document.getElementById('lrun').onclick=loop;",
    "msgs": [
-    "Cannot read properties of null (reading 'checked')"
+    "Cannot set properties of null (setting 'onclick')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "patterns"
    ]
   },
   {
    "stmt": 244,
-   "line": 7150,
-   "head": "[q1,q2,q3].forEach(x=>x.onchange=choose);",
+   "line": 7326,
+   "head": "function choose(){const a=q1.checked,b=q2.checked,c=q3.checked;let rec,why; if(c){rec='G",
    "msgs": [
-    "Cannot set properties of null (setting 'onchange')"
+    "Cannot read properties of null (reading 'checked')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "patterns"
    ]
   },
   {
-   "stmt": 251,
-   "line": 7167,
-   "head": "function renderOpt(){[...optf.children].forEach(b=>b.classList.toggle('on',b.dataset.k===c",
+   "stmt": 246,
+   "line": 7332,
+   "head": "[q1,q2,q3].forEach(x=>x.onchange=choose);",
    "msgs": [
-    "Cannot read properties of null (reading 'children')"
+    "Cannot set properties of null (setting 'onchange')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "optimization"
-   ]
-  },
-  {
-   "stmt": 252,
-   "line": 7172,
-   "head": "[['all','All']].concat(Object.entries(CAT).map(([k,v])=>[k,v[0]])).forEach(([k,l])=>{const",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "optimization"
+    "patterns"
    ]
   },
   {
    "stmt": 253,
-   "line": 7173,
-   "head": "optgrid.addEventListener('click',e=>{const a=e.target.closest('[data-calc]');if(a){e.preve",
+   "line": 7349,
+   "head": "function renderOpt(){[...optf.children].forEach(b=>b.classList.toggle('on',b.dataset.k===c",
    "msgs": [
-    "Cannot read properties of null (reading 'addEventListener')"
+    "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "optimization"
    ]
   },
   {
    "stmt": 254,
-   "line": 7175,
-   "head": "optgrid.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.opt'",
+   "line": 7354,
+   "head": "[['all','All']].concat(Object.entries(CAT).map(([k,v])=>[k,v[0]])).forEach(([k,l])=>{const",
+   "msgs": [
+    "Cannot read properties of null (reading 'appendChild')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "optimization"
+   ]
+  },
+  {
+   "stmt": 255,
+   "line": 7355,
+   "head": "optgrid.addEventListener('click',e=>{const a=e.target.closest('[data-calc]');if(a){e.preve",
    "msgs": [
     "Cannot read properties of null (reading 'addEventListener')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "optimization"
    ]
   },
   {
    "stmt": 256,
-   "line": 7177,
+   "line": 7357,
+   "head": "optgrid.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.opt'",
+   "msgs": [
+    "Cannot read properties of null (reading 'addEventListener')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "optimization"
+   ]
+  },
+  {
+   "stmt": 258,
+   "line": 7359,
    "head": "document.getElementById('bonus').innerHTML=BONUS.map(([t,d])=>`<div class=\"card\"><h3>${t}<",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "optimization"
    ]
   },
   {
-   "stmt": 260,
-   "line": 7205,
+   "stmt": 262,
+   "line": 7387,
    "head": "function pickCalc(i){[...ct.children].forEach((b,j)=>b.classList.toggle('on',i===j));calcE",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "optimization"
    ]
   },
   {
-   "stmt": 261,
-   "line": 7206,
+   "stmt": 263,
+   "line": 7388,
    "head": "CALCS.forEach((c,i)=>{const b=document.createElement('button');b.className='tab';b.textCon",
    "msgs": [
     "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "optimization"
    ]
   },
   {
-   "stmt": 264,
-   "line": 7211,
+   "stmt": 266,
+   "line": 7393,
    "head": "function pickRV(i){const r=RAGV[i];[...rvt.children].forEach((b,j)=>b.classList.toggle('on",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
-   "okOn": [
-    "rag-variants"
-   ]
-  },
-  {
-   "stmt": 265,
-   "line": 7213,
-   "head": "RAGV.forEach((r,i)=>{const b=document.createElement('button');b.className='tab';b.textCont",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag-variants"
    ]
   },
   {
    "stmt": 267,
-   "line": 7215,
+   "line": 7395,
+   "head": "RAGV.forEach((r,i)=>{const b=document.createElement('button');b.className='tab';b.textCont",
+   "msgs": [
+    "Cannot read properties of null (reading 'appendChild')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "rag-variants"
+   ]
+  },
+  {
+   "stmt": 269,
+   "line": 7397,
    "head": "document.getElementById('ragvtable').innerHTML='<tr><th>#</th><th>Architecture</th><th>Cor",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag-variants"
    ]
   },
   {
-   "stmt": 268,
-   "line": 7216,
+   "stmt": 270,
+   "line": 7398,
    "head": "document.getElementById('ragvtable').addEventListener('click',e=>{const a=e.target.closest",
    "msgs": [
     "Cannot read properties of null (reading 'addEventListener')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag-variants"
    ]
   },
   {
-   "stmt": 271,
-   "line": 7226,
+   "stmt": 273,
+   "line": 7408,
    "head": "function fsPick(i){const [n,args,res,risk,gov]=FS[i];[...fsb.children].forEach((b,j)=>b.cl",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "mcp-protocol"
    ]
   },
   {
-   "stmt": 272,
-   "line": 7231,
+   "stmt": 274,
+   "line": 7413,
    "head": "FS.forEach((f,i)=>{const b=document.createElement('button');b.className='tab toolbtn';b.te",
    "msgs": [
     "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "mcp-protocol"
    ]
   },
   {
-   "stmt": 277,
-   "line": 7243,
+   "stmt": 279,
+   "line": 7425,
    "head": "function hookRun(i){const h=HS[i];[...hb.children].forEach((b,j)=>b.classList.toggle('on',",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "agent-kit"
    ]
   },
   {
-   "stmt": 278,
-   "line": 7248,
+   "stmt": 280,
+   "line": 7430,
    "head": "HS.forEach((h,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
    "msgs": [
     "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "agent-kit"
    ]
   },
   {
-   "stmt": 281,
-   "line": 7252,
+   "stmt": 283,
+   "line": 7434,
    "head": "function pickWF(i){const w=WF[i];[...wft.children].forEach((b,j)=>b.classList.toggle('on',",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
-   "okOn": [
-    "workflows"
-   ]
-  },
-  {
-   "stmt": 282,
-   "line": 7254,
-   "head": "WF.forEach((w,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "workflows"
    ]
   },
   {
    "stmt": 284,
-   "line": 7256,
+   "line": 7436,
+   "head": "WF.forEach((w,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
+   "msgs": [
+    "Cannot read properties of null (reading 'appendChild')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "workflows"
+   ]
+  },
+  {
+   "stmt": 286,
+   "line": 7438,
    "head": "document.getElementById('refcards').innerHTML=REFL.map(([t,d,c])=>`<div class=\"card\" style",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "reference-arch"
    ]
   },
   {
-   "stmt": 285,
-   "line": 7258,
+   "stmt": 287,
+   "line": 7440,
    "head": "document.getElementById('ov').oninput=ontoV;",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "ontology"
    ]
   },
   {
-   "stmt": 288,
-   "line": 7261,
+   "stmt": 290,
+   "line": 7443,
    "head": "function jev(){const t=jt.value/100;document.getElementById('jtv').textContent=t.toFixed(2",
    "msgs": [
     "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
-   "okOn": [
-    "jev"
-   ]
-  },
-  {
-   "stmt": 289,
-   "line": 7263,
-   "head": "jt.oninput=jev;",
-   "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "jev"
    ]
   },
   {
    "stmt": 291,
-   "line": 7264,
-   "head": "document.getElementById('jchoice').innerHTML=[['Engineering',.91],['Billing',.06],['Sales'",
+   "line": 7445,
+   "head": "jt.oninput=jev;",
    "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
+    "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "jev"
    ]
   },
   {
-   "stmt": 294,
-   "line": 7268,
+   "stmt": 293,
+   "line": 7446,
+   "head": "document.getElementById('jchoice').innerHTML=[['Engineering',.91],['Billing',.06],['Sales'",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "jev"
+   ]
+  },
+  {
+   "stmt": 296,
+   "line": 7450,
    "head": "function pickTS(i){const t=TS[i];[...tst.children].forEach((b,j)=>b.classList.toggle('on',",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
-   "okOn": [
-    "tool-call"
-   ]
-  },
-  {
-   "stmt": 295,
-   "line": 7270,
-   "head": "TS.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "tool-call"
    ]
   },
   {
    "stmt": 297,
-   "line": 7271,
-   "head": "function tlat(){const v=[1,2,3].map(i=>+document.getElementById('tl'+i).value),h=+document",
+   "line": 7452,
+   "head": "TS.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
    "msgs": [
-    "Cannot read properties of null (reading 'value')"
+    "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
-   "okOn": [
-    "tool-call"
-   ]
-  },
-  {
-   "stmt": 298,
-   "line": 7276,
-   "head": "[1,2,3].forEach(i=>document.getElementById('tl'+i).oninput=tlat);",
-   "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "tool-call"
    ]
   },
   {
    "stmt": 299,
-   "line": 7276,
-   "head": "document.getElementById('tlh').oninput=tlat;",
+   "line": 7453,
+   "head": "function tlat(){const v=[1,2,3].map(i=>+document.getElementById('tl'+i).value),h=+document",
+   "msgs": [
+    "Cannot read properties of null (reading 'value')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "tool-call"
+   ]
+  },
+  {
+   "stmt": 300,
+   "line": 7458,
+   "head": "[1,2,3].forEach(i=>document.getElementById('tl'+i).oninput=tlat);",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "tool-call"
    ]
   },
   {
    "stmt": 301,
-   "line": 7278,
-   "head": "document.getElementById('vlayers').innerHTML=VL.map(([n,t,q,c,items])=>`<div class=\"card\" ",
+   "line": 7458,
+   "head": "document.getElementById('tlh').oninput=tlat;",
    "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
+    "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "voice"
+    "tool-call"
    ]
   },
   {
    "stmt": 303,
-   "line": 7280,
-   "head": "vlc.innerHTML=VLAT.map(([l,mn,mx,v],i)=>`<label>${l} <input type=\"range\" id=\"vl${i}\" min=\"",
+   "line": 7460,
+   "head": "document.getElementById('vlayers').innerHTML=VL.map(([n,t,q,c,items])=>`<div class=\"card\" ",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
-   "okOn": [
-    "voice"
-   ]
-  },
-  {
-   "stmt": 304,
-   "line": 7281,
-   "head": "function vlat(){const vals=VLAT.map((_,i)=>+document.getElementById('vl'+i).value);vals.fo",
-   "msgs": [
-    "Cannot read properties of null (reading 'value')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "voice"
    ]
   },
   {
    "stmt": 305,
-   "line": 7285,
-   "head": "VLAT.forEach((_,i)=>document.getElementById('vl'+i).oninput=vlat);",
+   "line": 7462,
+   "head": "vlc.innerHTML=VLAT.map(([l,mn,mx,v],i)=>`<label>${l} <input type=\"range\" id=\"vl${i}\" min=\"",
    "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
+    "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "voice"
    ]
   },
   {
-   "stmt": 308,
-   "line": 7288,
+   "stmt": 306,
+   "line": 7463,
+   "head": "function vlat(){const vals=VLAT.map((_,i)=>+document.getElementById('vl'+i).value);vals.fo",
+   "msgs": [
+    "Cannot read properties of null (reading 'value')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "voice"
+   ]
+  },
+  {
+   "stmt": 307,
+   "line": 7467,
+   "head": "VLAT.forEach((_,i)=>document.getElementById('vl'+i).oninput=vlat);",
+   "msgs": [
+    "Cannot set properties of null (setting 'oninput')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "voice"
+   ]
+  },
+  {
+   "stmt": 310,
+   "line": 7470,
    "head": "function cqRender(p,b){let h='<h3>1 · What aspect of AI interests you most?</h3><div class",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "roadmaps"
    ]
   },
   {
-   "stmt": 310,
-   "line": 7295,
+   "stmt": 312,
+   "line": 7477,
    "head": "(function(){const f=document.getElementById('pbform'),o=document.getElementById('pbout');l",
    "msgs": [
     "Cannot set properties of null (setting 'onclick')"
    ],
-   "pages": 111,
-   "okOn": [
-    "prompt-eng"
-   ]
-  },
-  {
-   "stmt": 311,
-   "line": 7306,
-   "head": "(function(){const i=document.getElementById('pcin'),o=document.getElementById('pcout'); c",
-   "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "prompt-eng"
-   ]
-  },
-  {
-   "stmt": 312,
-   "line": 7312,
-   "head": "document.getElementById('ptech').innerHTML='<tr><th>#</th><th>Technique</th><th>Purpose</t",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "prompt-eng"
    ]
   },
   {
    "stmt": 313,
-   "line": 7313,
-   "head": "document.getElementById('prules').innerHTML=PRULES.map(([g,r],i)=>`<div class=\"card\"><h3>$",
+   "line": 7488,
+   "head": "(function(){const i=document.getElementById('pcin'),o=document.getElementById('pcout'); c",
    "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
+    "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "prompt-eng"
    ]
   },
   {
    "stmt": 314,
-   "line": 7315,
-   "head": "(function(){const s=document.getElementById('pdsym'),o=document.getElementById('pdout'); ",
+   "line": 7494,
+   "head": "document.getElementById('ptech').innerHTML='<tr><th>#</th><th>Technique</th><th>Purpose</t",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
-   "okOn": [
-    "prompt-debug"
-   ]
-  },
-  {
-   "stmt": 316,
-   "line": 7330,
-   "head": "(function(){const K='atlas-buildag-v1';let D={};try{D=JSON.parse(localStorage.getItem(K)||",
-   "msgs": [
-    "Cannot set properties of null (setting 'onclick')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "build-agent"
-   ]
-  },
-  {
-   "stmt": 317,
-   "line": 7335,
-   "head": "(function(){const A={path:1,measure:1,reversible:1,audit:1,highstakes:0},box=document.getE",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "agent-spectrum"
-   ]
-  },
-  {
-   "stmt": 322,
-   "line": 7407,
-   "head": "(function(){const a=document.getElementById('gva'),h=document.getElementById('gvh'),s=docu",
-   "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "agent-governance"
-   ]
-  },
-  {
-   "stmt": 323,
-   "line": 7414,
-   "head": "(function(){const K='atlas-harness-v1';let D={};try{D=JSON.parse(localStorage.getItem(K)||",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "patterns"
-   ]
-  },
-  {
-   "stmt": 324,
-   "line": 7419,
-   "head": "(function(){const tb=document.getElementById('pftabs'),f=document.getElementById('pfform')",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "prompt-eng"
    ]
   },
   {
+   "stmt": 315,
+   "line": 7495,
+   "head": "document.getElementById('prules').innerHTML=PRULES.map(([g,r],i)=>`<div class=\"card\"><h3>$",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "prompt-eng"
+   ]
+  },
+  {
+   "stmt": 316,
+   "line": 7497,
+   "head": "(function(){const s=document.getElementById('pdsym'),o=document.getElementById('pdout'); ",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "prompt-debug"
+   ]
+  },
+  {
+   "stmt": 318,
+   "line": 7512,
+   "head": "(function(){const K='atlas-buildag-v1';let D={};try{D=JSON.parse(localStorage.getItem(K)||",
+   "msgs": [
+    "Cannot set properties of null (setting 'onclick')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "build-agent"
+   ]
+  },
+  {
+   "stmt": 319,
+   "line": 7517,
+   "head": "(function(){const A={path:1,measure:1,reversible:1,audit:1,highstakes:0},box=document.getE",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "agent-spectrum"
+   ]
+  },
+  {
    "stmt": 325,
-   "line": 7427,
+   "line": 7591,
+   "head": "(function(){const a=document.getElementById('gva'),h=document.getElementById('gvh'),s=docu",
+   "msgs": [
+    "Cannot set properties of null (setting 'oninput')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "agent-governance"
+   ]
+  },
+  {
+   "stmt": 326,
+   "line": 7598,
+   "head": "(function(){const K='atlas-harness-v1';let D={};try{D=JSON.parse(localStorage.getItem(K)||",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "patterns"
+   ]
+  },
+  {
+   "stmt": 327,
+   "line": 7603,
+   "head": "(function(){const tb=document.getElementById('pftabs'),f=document.getElementById('pfform')",
+   "msgs": [
+    "Cannot read properties of null (reading 'appendChild')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "prompt-eng"
+   ]
+  },
+  {
+   "stmt": 328,
+   "line": 7611,
    "head": "(function(){const A={oneoff:0,context:1,repeat:1,process:0},box=document.getElementById('p",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "prompt-skills"
    ]
   },
   {
-   "stmt": 326,
-   "line": 7433,
+   "stmt": 329,
+   "line": 7617,
    "head": "(function(){let cat=-1;const f=document.getElementById('acf'),l=document.getElementById('a",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "agent-catalog"
    ]
   },
   {
-   "stmt": 327,
-   "line": 7444,
+   "stmt": 330,
+   "line": 7628,
    "head": "(function(){document.getElementById('pmconcepts').innerHTML=PMC.map(([t,d])=>`<div style=\"",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "pm-map"
    ]
   },
   {
-   "stmt": 328,
-   "line": 7460,
+   "stmt": 331,
+   "line": 7644,
    "head": "(function(){const inp=document.getElementById('tkin'),out=document.getElementById('tkout')",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "how-llms-work"
    ]
   },
   {
-   "stmt": 329,
-   "line": 7467,
+   "stmt": 332,
+   "line": 7651,
    "head": "(function(){const T=['How','do','I','prepare','for','a','PM','interview','?'],n=T.length,g",
    "msgs": [
     "Cannot set properties of null (setting 'onchange')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "how-llms-work"
    ]
   },
   {
-   "stmt": 330,
-   "line": 7477,
+   "stmt": 333,
+   "line": 7661,
    "head": "(function(){const t=document.getElementById('smt'),k=document.getElementById('smk'),bars=d",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "how-llms-work"
    ]
   },
   {
-   "stmt": 331,
-   "line": 7485,
+   "stmt": 334,
+   "line": 7669,
    "head": "(function(){const th=document.getElementById('gthreats'),o=document.getElementById('gthrea",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "guardrails"
    ]
   },
   {
-   "stmt": 332,
-   "line": 7491,
+   "stmt": 335,
+   "line": 7675,
    "head": "(function(){const tb=document.getElementById('aitabs'); function pick(i){[...tb.querySele",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "automation-ideas"
    ]
   },
   {
-   "stmt": 333,
-   "line": 7501,
+   "stmt": 336,
+   "line": 7685,
    "head": "(function(){const K='atlas-roadmap-v1';let D={};try{D=JSON.parse(localStorage.getItem(K)||",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "roadmaps"
    ]
   },
   {
-   "stmt": 335,
-   "line": 7513,
+   "stmt": 338,
+   "line": 7697,
    "head": "function pickLW(i){const w=LW[i];[...lwt.children].forEach((b,j)=>b.classList.toggle('on',",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
-   "okOn": [
-    "workflows"
-   ]
-  },
-  {
-   "stmt": 336,
-   "line": 7515,
-   "head": "LW.forEach((w,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "workflows"
-   ]
-  },
-  {
-   "stmt": 338,
-   "line": 7516,
-   "head": "(function(){const box=document.getElementById('lwq');const on=new Set([0]); function r(){",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "workflows"
    ]
   },
   {
    "stmt": 339,
-   "line": 7526,
-   "head": "function roleCard(i){const [t,d,p]=R12[i];const c=document.getElementById('rolecard'); c",
+   "line": 7699,
+   "head": "LW.forEach((w,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
    "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
+    "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "ai-roles"
+    "workflows"
    ]
   },
   {
    "stmt": 341,
-   "line": 7530,
-   "head": "(function(){const s=document.getElementById('rolesit'),o=document.getElementById('rolesito",
+   "line": 7700,
+   "head": "(function(){const box=document.getElementById('lwq');const on=new Set([0]); function r(){",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "ai-roles"
+    "workflows"
    ]
   },
   {
    "stmt": 342,
-   "line": 7536,
-   "head": "(function(){const g=document.getElementById('sdgoal'),a=document.getElementById('sdasks'),",
+   "line": 7710,
+   "head": "function roleCard(i){const [t,d,p]=R12[i];const c=document.getElementById('rolecard'); c",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "ai-roles"
    ]
   },
   {
-   "stmt": 343,
-   "line": 7544,
+   "stmt": 344,
+   "line": 7714,
+   "head": "(function(){const s=document.getElementById('rolesit'),o=document.getElementById('rolesito",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "ai-roles"
+   ]
+  },
+  {
+   "stmt": 345,
+   "line": 7720,
+   "head": "(function(){const g=document.getElementById('sdgoal'),a=document.getElementById('sdasks'),",
+   "msgs": [
+    "Cannot set properties of null (setting 'innerHTML')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "ai-roles"
+   ]
+  },
+  {
+   "stmt": 346,
+   "line": 7728,
    "head": "(function(){const f=document.getElementById('sopform'),o=document.getElementById('sopout')",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "sop-workflow"
    ]
   },
   {
-   "stmt": 344,
-   "line": 7556,
+   "stmt": 347,
+   "line": 7740,
    "head": "(function(){const b=document.getElementById('prodboard'),B=[['Now','orange'],['Next','blue",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "productivity"
    ]
   },
   {
-   "stmt": 345,
-   "line": 7562,
+   "stmt": 348,
+   "line": 7746,
    "head": "(function(){const rings=LAND.slice(0,5),cx=210,base=410,R=[200,162,124,88,54]; const F=['",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "ai-landscape"
    ]
   },
   {
-   "stmt": 347,
-   "line": 7575,
+   "stmt": 350,
+   "line": 7759,
    "head": "function pickLT(i){const t=LT[i];[...ltt.children].forEach((b,j)=>b.classList.toggle('on',",
    "msgs": [
     "Cannot read properties of null (reading 'children')"
    ],
-   "pages": 111,
-   "okOn": [
-    "llm-types"
-   ]
-  },
-  {
-   "stmt": 348,
-   "line": 7577,
-   "head": "LT.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
-   "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "llm-types"
-   ]
-  },
-  {
-   "stmt": 350,
-   "line": 7578,
-   "head": "document.getElementById('lttable').innerHTML='<tr><th>Type</th><th>Key idea</th><th>Streng",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "llm-types"
    ]
   },
   {
    "stmt": 351,
-   "line": 7579,
-   "head": "document.getElementById('lttable').addEventListener('click',e=>{const a=e.target.closest('",
+   "line": 7761,
+   "head": "LT.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
    "msgs": [
-    "Cannot read properties of null (reading 'addEventListener')"
+    "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "llm-types"
    ]
   },
   {
    "stmt": 353,
-   "line": 7583,
-   "head": "function pickRC(i){[...rct.children].forEach((b,j)=>b.classList.toggle('on',i===j));FLOWS.",
+   "line": 7762,
+   "head": "document.getElementById('lttable').innerHTML='<tr><th>Type</th><th>Key idea</th><th>Streng",
    "msgs": [
-    "Cannot read properties of null (reading 'children')"
+    "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "rag-variants"
+    "llm-types"
    ]
   },
   {
    "stmt": 354,
-   "line": 7584,
-   "head": "RC.forEach((r,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
+   "line": 7763,
+   "head": "document.getElementById('lttable').addEventListener('click',e=>{const a=e.target.closest('",
    "msgs": [
-    "Cannot read properties of null (reading 'appendChild')"
+    "Cannot read properties of null (reading 'addEventListener')"
    ],
-   "pages": 111,
+   "pages": 112,
+   "okOn": [
+    "llm-types"
+   ]
+  },
+  {
+   "stmt": 356,
+   "line": 7767,
+   "head": "function pickRC(i){[...rct.children].forEach((b,j)=>b.classList.toggle('on',i===j));FLOWS.",
+   "msgs": [
+    "Cannot read properties of null (reading 'children')"
+   ],
+   "pages": 112,
    "okOn": [
     "rag-variants"
    ]
   },
   {
-   "stmt": 356,
-   "line": 7587,
-   "head": "(function(){const S=300,O=150,K=115;let V={q:[.85,.45],d:[.55,.75]};const box=document.get",
-   "msgs": [
-    "Cannot set properties of null (setting 'innerHTML')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "rag"
-   ]
-  },
-  {
    "stmt": 357,
-   "line": 7606,
-   "head": "function chunk(){const N=+ckn.value,sz=+cks.value,ov=Math.min(+cko.value,sz-50);cknv.textC",
+   "line": 7768,
+   "head": "RC.forEach((r,i)=>{const b=document.createElement('button');b.className='tab';b.textConten",
    "msgs": [
-    "Cannot read properties of null (reading 'value')"
+    "Cannot read properties of null (reading 'appendChild')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
-    "rag"
+    "rag-variants"
    ]
   },
   {
    "stmt": 359,
-   "line": 7611,
-   "head": "[ckn,cks,cko].forEach(x=>x.oninput=chunk);",
+   "line": 7771,
+   "head": "(function(){const S=300,O=150,K=115;let V={q:[.85,.45],d:[.55,.75]};const box=document.get",
    "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
+    "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag"
    ]
   },
   {
-   "stmt": 361,
-   "line": 7614,
-   "head": "function topk(){const k=+document.getElementById('tkk').value,rr=document.getElementById('",
+   "stmt": 360,
+   "line": 7790,
+   "head": "function chunk(){const N=+ckn.value,sz=+cks.value,ov=Math.min(+cko.value,sz-50);cknv.textC",
    "msgs": [
     "Cannot read properties of null (reading 'value')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag"
    ]
   },
   {
    "stmt": 362,
-   "line": 7619,
+   "line": 7795,
+   "head": "[ckn,cks,cko].forEach(x=>x.oninput=chunk);",
+   "msgs": [
+    "Cannot set properties of null (setting 'oninput')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "rag"
+   ]
+  },
+  {
+   "stmt": 364,
+   "line": 7798,
+   "head": "function topk(){const k=+document.getElementById('tkk').value,rr=document.getElementById('",
+   "msgs": [
+    "Cannot read properties of null (reading 'value')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "rag"
+   ]
+  },
+  {
+   "stmt": 365,
+   "line": 7803,
    "head": "document.getElementById('tkk').oninput=topk;",
    "msgs": [
     "Cannot set properties of null (setting 'oninput')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag"
    ]
   },
   {
-   "stmt": 363,
-   "line": 7619,
+   "stmt": 366,
+   "line": 7803,
    "head": "document.getElementById('tkr').onchange=topk;",
    "msgs": [
     "Cannot set properties of null (setting 'onchange')"
    ],
-   "pages": 111,
-   "okOn": [
-    "rag"
-   ]
-  },
-  {
-   "stmt": 367,
-   "line": 7623,
-   "head": "function evals(){const k=+document.getElementById('evk').value;document.getElementById('ev",
-   "msgs": [
-    "Cannot read properties of null (reading 'value')"
-   ],
-   "pages": 111,
-   "okOn": [
-    "rag"
-   ]
-  },
-  {
-   "stmt": 368,
-   "line": 7628,
-   "head": "document.getElementById('evk').oninput=evals;",
-   "msgs": [
-    "Cannot set properties of null (setting 'oninput')"
-   ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "rag"
    ]
   },
   {
    "stmt": 370,
-   "line": 7631,
+   "line": 7807,
+   "head": "function evals(){const k=+document.getElementById('evk').value;document.getElementById('ev",
+   "msgs": [
+    "Cannot read properties of null (reading 'value')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "rag"
+   ]
+  },
+  {
+   "stmt": 371,
+   "line": 7812,
+   "head": "document.getElementById('evk').oninput=evals;",
+   "msgs": [
+    "Cannot set properties of null (setting 'oninput')"
+   ],
+   "pages": 112,
+   "okOn": [
+    "rag"
+   ]
+  },
+  {
+   "stmt": 373,
+   "line": 7815,
    "head": "(function(){const tree=document.getElementById('repotree'),info=document.getElementById('r",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "agent-kit"
    ]
   },
   {
-   "stmt": 387,
-   "line": 7764,
+   "stmt": 390,
+   "line": 7948,
    "head": "(function(){ const T={ trigger:['User request','gray','I/O','Where a task, question or ev",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "studio"
    ]
   },
   {
-   "stmt": 388,
-   "line": 8065,
+   "stmt": 391,
+   "line": 8249,
    "head": "(function(){const D=[['Ownership & accountability','Clear decision rights, roles and accou",
    "msgs": [
     "Cannot set properties of null (setting 'innerHTML')"
    ],
-   "pages": 111,
+   "pages": 112,
    "okOn": [
     "maturity"
    ]
@@ -1182,6 +1182,7 @@
   "prompt-skills": 94,
   "agent-catalog": 94,
   "pm-map": 94,
+  "ai-prd": 95,
   "prompt-eng": 90,
   "prompt-debug": 94,
   "studio": 94,

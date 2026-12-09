@@ -1,0 +1,140 @@
+
+  <span class="kicker">Applied AI · Product management</span>
+  <h1>AI PRD template: the 4D method</h1>
+  <p class="lead">A product requirements document for an AI feature has to cover what a normal PRD covers, plus the things that make AI different: the prompt, the data, how quality is measured and how the system is watched after launch. The 4D method splits it into four phases: <b>Discovery</b>, <b>Design</b>, <b>Develop</b> and <b>Deploy</b>. Walk the phases, then copy the template.</p>
+  <div data-flow="aiprd" data-theme="soft"></div>
+  <h2>1 · Discovery</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Section</th><th>What to write</th><th>Tip</th></tr>
+    <tr><td><b>Business value map</b></td><td>Market attractiveness, business model, differentiators</td><td>State the money: revenue gained or cost saved, with the assumptions. See <a href="#usecase-roi">Use-case ROI</a></td></tr>
+    <tr><td><b>Feature value map</b></td><td>Customers, end users, current products or services (existing products only)</td><td>Separate who pays from who uses</td></tr>
+    <tr><td><b>User value map</b></td><td>Target persona, current-state journey, pain points, AI opportunities</td><td>Base pain points on interviews or data, not guesses</td></tr>
+    <tr><td><b>AI solution hypothesis</b></td><td>Diverge: generate ideas. Converge: rank by impact and feasibility, pick one</td><td>Say why AI beats rules or a fixed workflow here. See <a href="#agent-spectrum">Automation vs agents</a></td></tr>
+  </table></div>
+  <h2>2 · Design</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Section</th><th>What to write</th><th>Tip</th></tr>
+    <tr><td><b>UX flows &amp; wireframes</b></td><td>Future-state workflow; wireframes (for example in Excalidraw)</td><td>Show where the user checks or corrects the AI</td></tr>
+    <tr><td><b>Prototype screens</b></td><td>AI interactions; launch scope (for example built with a prototyping tool such as Lovable)</td><td>Put a working prototype in front of users before writing code</td></tr>
+    <tr><td><b>Master prompt: initial</b></td><td>Tone and personality, input structure, system instructions, examples, output format</td><td>See <a href="#prompt-eng">Prompt engineering guide</a></td></tr>
+    <tr><td><b>Evaluation criteria &amp; test plan</b></td><td>Quality benchmarks; typical, edge and negative cases</td><td>Write the quality bar before you build, so it can't drift. See <a href="#evalhub">Eval Hub</a></td></tr>
+  </table></div>
+  <h2>3 · Develop</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Section</th><th>What to write</th><th>Tip</th></tr>
+    <tr><td><b>AI model selection &amp; justification</b></td><td>Capabilities, limitations, integration</td><td>Add a cost and latency budget and a fallback model. See <a href="#model-selection">Model selection</a></td></tr>
+    <tr><td><b>Input specification table</b></td><td>Required and optional fields</td><td>Include where each field comes from and its type</td></tr>
+    <tr><td><b>Output evaluation checklist</b></td><td>Objective and subjective criteria</td><td>Use structured outputs where a machine reads the result</td></tr>
+    <tr><td><b>Master prompt: final</b></td><td>Prompt version 1, prompt iterations</td><td>Keep prompts in version control with the eval scores of each version</td></tr>
+    <tr><td><b>Data preparation &amp; RAG</b></td><td>Data sources; cleaning and structuring; chunk, embed and retrieve</td><td>Filter retrieval by the user's permissions. See <a href="#rag">RAG</a> and <a href="#data-readiness">Data readiness</a></td></tr>
+    <tr><td><b>Evaluation set</b></td><td>Typical examples; edge and negative cases</td><td>Start with 50 to 200 real cases, then grow from production failures</td></tr>
+    <tr><td><b>Test data &amp; review results</b></td><td>Manual review; automated evaluation</td><td>See <a href="#llm-judge">LLM as a judge</a></td></tr>
+    <tr><td><b>Handle edge cases &amp; iterate</b></td><td>Edge-case identification; updates and adjustments</td><td>Every fix adds a case to the eval set</td></tr>
+    <tr><td><b>Automate evaluation</b></td><td>Evaluation method and frequency</td><td>Run on every prompt or model change, and block releases that regress</td></tr>
+  </table></div>
+  <h2>4 · Deploy</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Section</th><th>What to write</th><th>Tip</th></tr>
+    <tr><td><b>Operational readiness</b></td><td>Technical and organizational readiness</td><td>Monitoring, rate limits, fallback and rollback; named owners. See <a href="#llmops">ADLC &amp; LLMOps</a></td></tr>
+    <tr><td><b>Launch &amp; rollout strategy</b></td><td>Launch approach; scale readiness</td><td>Pilot group first, then a percentage rollout</td></tr>
+    <tr><td><b>Go-to-market plan</b></td><td>Marketing and training assets; stakeholder and internal comms</td><td>Teach users what the AI can't do, not only what it can</td></tr>
+    <tr><td><b>Legal, privacy &amp; risk</b></td><td>Data and privacy; policy and compliance</td><td>Add the risk tier and human oversight. See <a href="#ai-compliance">Responsible AI &amp; compliance</a> and <a href="#hitl-controls">Human-in-the-loop controls</a></td></tr>
+    <tr><td><b>Success metrics</b></td><td>User and business metrics; AI metrics</td><td>Measure cost per completed task, not per request. See <a href="#ai-value">AI value &amp; KPIs</a></td></tr>
+    <tr><td><b>User support &amp; feedback</b></td><td>Support channels; feedback workflow</td><td>Route thumbs-down feedback into the eval set</td></tr>
+    <tr><td><b>Monitoring &amp; continuous improvement</b></td><td>Monitoring approach; ongoing improvement</td><td>Watch quality, cost and drift, with alerts. See <a href="#agent-runtime">Agents in production</a></td></tr>
+  </table></div>
+  <h2>Copy the template</h2>
+  <div class="card"><div class="ctlrow" style="margin-top:0"><h3 style="margin:0">AI PRD in Markdown</h3><button class="b" id="prdCopy" type="button" style="margin-left:auto">Copy template</button></div>
+  <pre class="code" id="prdTpl" style="max-height:520px"># AI PRD: {Product or feature name}
+Owner: {name} · Status: Draft · Last updated: {date}
+
+## 1. DISCOVERY
+### Business value map
+- Market attractiveness: {size, growth, urgency}
+- Business model: {how this makes or saves money}
+- Differentiators: {why us, why now}
+### Feature value map
+- Customers: {who pays}
+- End users: {who uses it}
+- Current products or services: {what exists today}
+### User value map
+- Target persona: {who, context, skills}
+- Current-state journey: {steps today}
+- Pain points: {top 3, with evidence}
+- AI opportunities: {where AI removes a pain point}
+### AI solution hypothesis
+- Ideas considered: {list}
+- Chosen idea and why (impact x feasibility): {one}
+- Why AI, and not rules or a workflow: {reason}
+
+## 2. DESIGN
+### UX flows and wireframes
+- Future-state workflow: {steps}
+- Wireframes: {link}
+### Prototype
+- AI interactions: {what the AI does, what the user does}
+- Launch scope: {in, out}
+### Master prompt (initial)
+- Tone and personality: {}
+- Input structure: {}
+- System instructions: {}
+- Examples: {}
+- Output format: {}
+### Evaluation criteria and test plan
+- Quality bar: {measurable targets}
+- Typical, edge and negative cases: {how many of each}
+
+## 3. DEVELOP
+### Model selection and justification
+- Model and effort or size: {}
+- Capabilities and limitations: {}
+- Cost and latency budget: {per request, per month}
+- Fallback model: {}
+### Input specification
+| Field | Required | Type | Source |
+### Output evaluation checklist
+- Objective criteria: {format, accuracy, citations}
+- Subjective criteria: {tone, helpfulness}
+### Master prompt (final)
+- Version: {n} · Changes since initial: {}
+### Data preparation and RAG
+- Sources and owners: {}
+- Cleaning and structuring: {}
+- Chunking, embedding, retrieval, access control: {}
+### Evaluation set
+- Typical / edge / negative examples: {counts, location}
+### Test results
+- Manual review: {findings}
+- Automated evaluation: {scores vs bar}
+### Edge cases and iterations
+- Issues found and changes made: {}
+### Automated evaluation
+- Method: {code checks, LLM judge, human sample}
+- Frequency: {every change, nightly}
+
+## 4. DEPLOY
+### Operational readiness
+- Technical: {monitoring, rate limits, fallback, rollback}
+- Organizational: {owners, on-call, training}
+### Launch and rollout
+- Approach: {pilot group, percentage rollout}
+- Scale readiness: {quotas, capacity}
+### Go-to-market
+- Training and marketing assets: {}
+- Stakeholder and internal comms: {}
+### Legal, privacy and risk
+- Data and privacy: {personal data, retention, residency}
+- Policy and compliance: {regulations, AI Act risk class}
+- Human oversight: {what needs approval}
+### Success metrics
+- User and business metrics: {}
+- AI metrics: {quality, latency, cost per task}
+### Support and feedback
+- Support channels: {}
+- Feedback workflow: {how feedback reaches the eval set}
+### Monitoring and continuous improvement
+- Monitoring approach: {dashboards, alerts}
+- Ongoing improvement: {review cadence, retraining or prompt updates}
+</pre></div>
+  <div class="callout">The fields not in the original template (cost and latency budget, fallback model, human oversight, why AI rather than rules) are the ones reviewers ask about most often for AI features. For customer-facing proposals, see the <a href="#proposal">Proposal builder</a>; for career context, the <a href="#pm-map">AI PM learning map</a>.</div>
+  <p class="muted" style="font-size:13px">Adapted from the "AI PRD Template, 4D method" infographic (Product Faculty). The tips and the added fields are this site's.</p>

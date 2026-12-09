@@ -546,6 +546,12 @@
      "label": "AI PM learning map",
      "title": "AI PM learning map",
      "color": "amber"
+    },
+    {
+     "id": "ai-prd",
+     "label": "AI PRD template (4D)",
+     "title": "AI PRD template (4D)",
+     "color": "blue"
     }
    ]
   },

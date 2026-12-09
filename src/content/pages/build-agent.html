@@ -22,6 +22,31 @@
     <tr><td>LlamaIndex</td><td>Local / cloud</td><td>RAG-first, data connectors, query engines</td><td>Knowledge-intensive apps, document Q&amp;A</td></tr>
   </table></div>
   <p class="muted" style="font-size:13px">I left out the infographic's model-version column because versions change every few months. Check each product for its current models.</p>
+  <h2>From request to result</h2>
+  <p>Every agent workflow has the same six stages. The agent understands the request, plans, chooses tools, acts, checks what happened and returns a result.</p>
+  <div data-flow="reqresult" data-theme="soft"></div>
+  <div class="card tablewrap"><table>
+    <tr><th>Stage</th><th>What happens</th><th>Examples</th></tr>
+    <tr><td><b>Request</b></td><td>A task, question or command</td><td>"Summarize this report", "Find the relevant data", "Send me an email", "Run this workflow"</td></tr>
+    <tr><td><b>Agent</b></td><td>Understands, plans, chooses tools, acts, monitors, returns</td><td>The model in a loop. See <a href="#agents">AI agents</a></td></tr>
+    <tr><td><b>Tools</b></td><td>Extend what it can do</td><td>APIs, web and knowledge search, email, webhooks, custom functions, SQL; code (Python) or a workflow tool (n8n). See <a href="#tool-call">Agent tools</a></td></tr>
+    <tr><td><b>Data</b></td><td>Read or store what it needs to keep context</td><td>User data, documents, knowledge base, application data, logs and history</td></tr>
+    <tr><td><b>Action</b></td><td>Change something in the world</td><td>Send a message, update records, trigger a workflow, generate content, call a service. Risky actions need approval: see <a href="#hitl-controls">Human-in-the-loop controls</a></td></tr>
+    <tr><td><b>Result</b></td><td>Close the loop with the user</td><td>An answer or summary, updated information, a completed task, a confirmation</td></tr>
+  </table></div>
+  <h2>Build reliable Claude agents</h2>
+  <p>Seven layers take an agent from a good demo to a dependable system. Each layer maps to Claude features that provide it.</p>
+  <div class="card tablewrap"><table>
+    <tr><th>Layer</th><th>Practices</th><th>In Claude</th><th>Go deeper</th></tr>
+    <tr><td><b>1 · Foundation stack</b></td><td>The model reasons and acts; tools and systems connect through MCP; memory keeps work consistent; reusable instructions automate the rest</td><td>Claude models; MCP connectors; memory; skills; system prompts; subagents</td><td><a href="#mcp">MCP</a> · <a href="#prompt-skills">Prompt vs Project vs Skill</a></td></tr>
+    <tr><td><b>2 · Agent architecture</b></td><td>Plan, execute, improve; tool integrations; workflow orchestration; human approvals; knowledge retrieval</td><td>Tool use; the Claude Agent SDK; Managed Agents; permission settings for approvals</td><td><a href="#agents">AI agents</a> · <a href="#workflows">Workflows &amp; patterns</a></td></tr>
+    <tr><td><b>3 · Workflow design</b></td><td>Plan before executing; break tasks into steps; validate every result; retry and recover when something fails</td><td>Plan mode in Claude Code; structured outputs to validate results; SDK retries</td><td><a href="#patterns">Harness engineering</a> · <a href="#automation-pipelines">Automation pipelines</a></td></tr>
+    <tr><td><b>4 · Manage context</b></td><td>Keep prompts clean; summarize long conversations; load only the context needed; save reusable instructions</td><td>Prompt caching; compaction; context editing; skills loaded only when relevant</td><td><a href="#prompt-advanced">Advanced prompting &amp; context</a> · <a href="#context-retrieval">Context retrieval</a></td></tr>
+    <tr><td><b>5 · Monitor &amp; scale</b></td><td>Log every action; monitor performance; track token use; reuse workflows; build smaller, focused agents</td><td>Usage and cost reporting; OpenTelemetry tracing; subagents for focused work</td><td><a href="#llmops">ADLC &amp; LLMOps</a> · <a href="#agent-runtime">AgentOps</a></td></tr>
+    <tr><td><b>6 · Production ready</b></td><td>Secure authentication; permission control; human approvals; enterprise integrations; performance tuning</td><td>Workload identity; tool permissions and hooks; effort levels and model choice for speed and cost</td><td><a href="#guardrails">AI guardrails</a> · <a href="#ai-hosting">AI hosting</a></td></tr>
+    <tr><td><b>7 · Prevent failures</b></td><td>Set safe limits; handle errors properly; restrict risky actions; build reliable systems</td><td>Task budgets and step limits; refusal handling and fallbacks; hooks that block risky commands</td><td><a href="#hitl-controls">Human-in-the-loop controls</a> · <a href="#agent-evals">Agent evaluation</a></td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Where agents are heading next: persistent memory, agents collaborating with each other, and longer autonomous workflows. Each makes layers 5 to 7 matter more. Adapted from the "Build an AI agent workflow" (BigiByte) and "Build reliable Claude AI agents (2026)" infographics; the Claude feature mapping is this site's.</p>
 <div id="claude-agent" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">Build an agent in Claude, without code</h2>
