@@ -13,6 +13,23 @@
   <div data-flow="llmrm"></div>
   <div class="grid g2" id="llmrmcards" style="margin-top:14px"></div>
   <p class="muted" style="font-size:13px;margin-top:10px">Based on Maxime Labonne's free <a href="https://github.com/mlabonne/llm-course">LLM course</a> on GitHub (notebooks and reading lists for each stage).</p>
+  <h2>Agentic AI roadmap</h2>
+  <p>Eleven stages from programming to secure, monitored agents. <b>Must do</b> items are the core; the rest are optional or tools to try.</p>
+  <div class="card tablewrap"><table>
+    <tr><th>Stage</th><th>Must do</th><th>Optional</th><th>Tools &amp; tech</th></tr>
+    <tr><td><b>1 · Programming &amp; prompting</b></td><td>Python, prompt engineering, context management, multi-agent and role prompts, task planning</td><td>JavaScript, TypeScript, shell, file handling, goal-oriented prompting, self-critique and retry</td><td>APIs, web scraping. See <a href="#prog-fundamentals">Programming fundamentals</a></td></tr>
+    <tr><td><b>2 · Basics of AI agents</b></td><td>What agents are; autonomous vs semi-autonomous; architectures; goal decomposition; task planning; decision policies</td><td>Action planning</td><td>MCP, A2A. See <a href="#agents">AI agents</a></td></tr>
+    <tr><td><b>3 · LLMs &amp; APIs</b></td><td>Function calling, tool invocation and output parsing, prompt chaining</td><td>API authentication, rate limiting</td><td>Claude, OpenAI, Gemini, Llama, Mistral APIs. See <a href="#model-selection">Model selection</a></td></tr>
+    <tr><td><b>4 · Tool use &amp; integration</b></td><td>A tool-use system; external API calls</td><td>File read and write, code execution, memory, search and retrieval, calculator</td><td>See <a href="#tool-call">Agent tools</a></td></tr>
+    <tr><td><b>5 · Agent frameworks</b></td><td></td><td>Pick one and learn it well</td><td>LangGraph, LangChain, AutoGen, CrewAI, LlamaIndex, Semantic Kernel, Haystack, the Claude Agent SDK</td></tr>
+    <tr><td><b>6 · Orchestration &amp; automation</b></td><td></td><td>Event triggers, guardrails and validation</td><td>LangGraph, n8n, Make, Zapier. See <a href="#automation-pipelines">Automation pipelines</a></td></tr>
+    <tr><td><b>7 · Memory management</b></td><td>Short-term and long-term memory</td><td>Vector stores</td><td>Chroma, FAISS, Pinecone, Weaviate, pgvector</td></tr>
+    <tr><td><b>8 · Knowledge &amp; RAG</b></td><td>RAG, embedding models, data loaders, document indexing, query refinement</td><td></td><td>See <a href="#rag">RAG</a></td></tr>
+    <tr><td><b>9 · Deployment</b></td><td></td><td>API deployment, serverless functions, vector database hosting, agent hosting</td><td>FastAPI, Docker, Kubernetes, Streamlit, Gradio. See <a href="#ai-hosting">AI hosting</a></td></tr>
+    <tr><td><b>10 · Monitoring &amp; evaluation</b></td><td>Agent evaluation metrics, human feedback, logging and tracing</td><td>Custom dashboards</td><td>OpenTelemetry, LangSmith, Grafana, Prometheus. See <a href="#agent-evals">Agent evaluation</a></td></tr>
+    <tr><td><b>11 · Security &amp; governance</b></td><td>Prompt-injection protection, API key management, user authentication, output filtering, red-team testing</td><td></td><td>See <a href="#ai-security">AI security</a></td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Adapted from an "Agentic AI Roadmap 2026" infographic; model names generalized, the Claude Agent SDK and pgvector added, and Atlas links added.</p>
 <div id="careers" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">AI career paths</h2>

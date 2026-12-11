@@ -49,3 +49,19 @@
     <div class="card"><h3>Non-human identities</h3><p>Every agent and MCP server holds credentials. Inventory them, rotate them and give each its own identity. See <a href="#agent-runtime">Agents in production</a>.</p></div>
   </div>
   <p class="muted" style="font-size:13px;margin-top:14px">Sources: <a href="https://genai.owasp.org/llm-top-10/">OWASP GenAI LLM Top 10</a> (2026 edition published August 2026) and <a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP Top 10 for Agentic Applications</a> (December 2025). Rank changes summarized from the Cloud Security Alliance's comparison. See also <a href="#guardrails">AI guardrails</a>.</p>
+  <h2 id="zero-trust">Zero trust for AI systems and agents</h2>
+  <p>The core principle: <b>network location does not equal trust</b>. Every request, from a remote user, a corporate laptop, a personal phone, an attacker inside the network, or an AI agent, passes the same checks before it reaches applications, databases, cloud services, files or APIs. Trust is earned on every request, not assumed.</p>
+  <div data-flow="zerotrust" data-theme="soft"></div>
+  <div class="card tablewrap"><table>
+    <tr><th>Step</th><th>Question</th><th>Check</th><th>For AI agents</th></tr>
+    <tr><td><b>1</b></td><td>Who are you?</td><td>Strong authentication: single sign-on and MFA</td><td>Each agent has its own identity, and acts for a user through delegated, scoped tokens</td></tr>
+    <tr><td><b>2</b></td><td>What are you using?</td><td>Device health and compliance</td><td>The agent's runtime: a known, patched, sandboxed environment</td></tr>
+    <tr><td><b>3</b></td><td>What's the context?</td><td>Location, time, network and risk signals</td><td>The task, the data's sensitivity, and whether the request came from untrusted content</td></tr>
+    <tr><td><b>4</b></td><td>What can you access?</td><td>Least-privilege policy for this request</td><td>Per-tool scopes, amount and rate limits, approval for risky actions</td></tr>
+    <tr><td><b>5</b></td><td>Keep verifying</td><td>Continuous monitoring and re-evaluation</td><td>Trace every tool call; revoke access when behaviour drifts</td></tr>
+  </table></div>
+  <div class="grid g2">
+    <div class="card"><span class="tag" style="color:var(--pink)">Traditional perimeter</span><h3>Relies on network boundaries</h3><p>Inside the network means trusted, outside means untrusted; access is based on location and is broad once inside. If the perimeter is breached, everything behind it is exposed, and an agent with network access inherits that trust.</p></div>
+    <div class="card"><span class="tag" style="color:var(--green)">Zero trust</span><h3>Relies on verification and least privilege</h3><p>No implicit trust, ever. Every request is verified on identity, device and context, with least privilege always. Risk stays lower even inside the network, which matters when agents act at machine speed.</p></div>
+  </div>
+  <p class="muted" style="font-size:13px">See <a href="#agent-runtime">agent identity standards</a>, <a href="#guardrails">AI guardrails</a> and <a href="#hitl-controls">Human-in-the-loop controls</a>. Adapted from a "Zero Trust Architecture" infographic; the agent column is this site's.</p>

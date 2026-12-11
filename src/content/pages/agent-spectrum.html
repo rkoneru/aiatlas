@@ -16,6 +16,43 @@
   <h2>Which fits your task?</h2>
   <div class="card" id="spFit"></div>
   <p class="muted" style="font-size:13px">Related: <a href="#agent-fit">Where agents fit</a> · <a href="#automation-pipelines">Automation pipelines</a> · <a href="#agent-runtime">Agentic process automation vs RPA</a> · <a href="#decide">Architecture decision wizard</a></p>
+  <h2>Types of AI agents</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Type</th><th>How it works</th><th>Best for</th><th>Don't use when</th><th>Example</th></tr>
+    <tr><td><b>Simple reflex</b></td><td>Reacts to the current input with fixed rules; no memory</td><td>Simple, repetitive tasks with clear rules</td><td>The task needs context or planning</td><td>Auto-reply emails</td></tr>
+    <tr><td><b>LLM agent</b></td><td>A language model reasons, plans and responds</td><td>General-purpose assistance</td><td>Results must be deterministic or safety-critical</td><td>Research assistant</td></tr>
+    <tr><td><b>Tool-using</b></td><td>The model decides when to call tools (APIs, apps, code)</td><td>Tasks that need real data or actions</td><td>Tools are unreliable or unavailable</td><td>Book a flight, update a CRM</td></tr>
+    <tr><td><b>Planning</b></td><td>Breaks a goal into steps, then executes the plan</td><td>Multi-step tasks with a clear goal</td><td>One-step tasks</td><td>Plan a full trip itinerary</td></tr>
+    <tr><td><b>Memory</b></td><td>Keeps short- and long-term memory across sessions</td><td>Personalized, ongoing work</td><td>One-off or stateless tasks; privacy-sensitive data without consent</td><td>Personal assistant</td></tr>
+    <tr><td><b>Multi-agent</b></td><td>Several agents with specific roles collaborate</td><td>Complex work needing different skills</td><td>Small or simple tasks</td><td>Researcher, writer and editor team</td></tr>
+    <tr><td><b>Hierarchical</b></td><td>A manager agent delegates to sub-agents</td><td>Large goals with clear structure</td><td>Delegation adds nothing</td><td>Company research team</td></tr>
+    <tr><td><b>Self-improving</b></td><td>Learns from feedback, results or its environment</td><td>Evolving, long-running tasks</td><td>Behaviour must stay fixed and consistent</td><td>Code agent that learns from its errors</td></tr>
+    <tr><td><b>RAG agent</b></td><td>Retrieves knowledge before answering</td><td>Up-to-date or domain-specific answers</td><td>The model's own knowledge is enough</td><td>Market research agent</td></tr>
+    <tr><td><b>Code agent</b></td><td>Writes, runs and fixes code</td><td>Software development and automation</td><td>Critical systems without review</td><td>Build a web app from a prompt. See <a href="#agentic-coding">Agentic coding</a></td></tr>
+    <tr><td><b>Web browsing</b></td><td>Navigates the web, gathers information, takes actions</td><td>Research, data collection, monitoring</td><td>Sensitive or privacy-critical tasks</td><td>Competitor monitoring</td></tr>
+    <tr><td><b>Computer use</b></td><td>Operates a computer's interface: clicks, types, uses apps</td><td>Desktop workflows without an API</td><td>High-risk systems or sensitive data</td><td>Generate reports in a spreadsheet. See <a href="#computer-use">Computer-use agents</a></td></tr>
+    <tr><td><b>Autonomous</b></td><td>Sets its own sub-goals and runs long tasks with little supervision</td><td>Long-running, open-ended goals</td><td>Human oversight is required</td><td>End-to-end business research and analysis</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Real agents combine several types: a production support agent is usually tool-using, RAG and memory at once. Adapted from a "Types of AI agents" cheatsheet (Anastasiia Shapovalova); product names left out because they change quickly.</p>
+  <h2>AI agents vs agentic AI</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag" style="color:var(--blue)">AI agent</span><h3>Does one specific task when asked</h3><p>"Summarize this PDF" → done. Acts only when told. Examples: email writer, document summarizer, simple chatbot. Measure it on being <b>fast, cheap and accurate</b>.</p></div>
+    <div class="card"><span class="tag" style="color:var(--purple)">Agentic AI system</span><h3>Plans, executes and improves tasks</h3><p>Chooses its next steps from goals, often with several agents, memory and tools. Examples: research assistant, data analyst, autonomous code reviewer. Measure it on handling complexity, learning, and <b>needing less supervision</b>.</p></div>
+  </div>
+  <div class="card tablewrap"><table>
+    <tr><th>Level</th><th>What it does</th></tr>
+    <tr><td><b>0</b></td><td>Runs a command</td></tr>
+    <tr><td><b>1</b></td><td>Assists step by step</td></tr>
+    <tr><td><b>2</b></td><td>Completes small tasks on its own</td></tr>
+    <tr><td><b>3</b></td><td>Several agents collaborate</td></tr>
+    <tr><td><b>4</b></td><td>Corrects itself using memory</td></tr>
+    <tr><td><b>5</b></td><td>Fully independent and self-improving</td></tr>
+  </table></div>
+  <div class="grid g2">
+    <div class="card"><h3>How they work inside</h3><ul style="margin:0;padding-left:18px"><li><b>ReAct</b>: think → act → check → repeat</li><li><b>Plan and execute</b>: a planner, then an executor</li><li><b>Hierarchical</b>: a manager assigns tasks</li><li><b>Crew chat</b>: roles collaborate in conversation</li><li><b>Author–critic</b>: create, then review</li><li><b>Reflection loop</b>: self-check and fix</li></ul><p style="margin:8px 0 0">See <a href="#agents">AI agents</a> and <a href="#workflows">Workflows &amp; patterns</a>.</p></div>
+    <div class="card"><h3>Which one to use</h3><ul style="margin:0;padding-left:18px"><li><b>Quick, one-off task</b> → a simple agent</li><li><b>Multi-step task</b> → a planner and an executor</li><li><b>Ongoing or creative work</b> → an agentic system</li></ul><p style="margin:8px 0 0"><b>To build one:</b> a single agent needs one clear task, a tool, defined input and output, helpers (database, search) and tests. An agentic system adds a goal, a framework, roles, communication, memory, rules and limits, connected tools and <b>human checks</b>.</p></div>
+  </div>
+  <p class="muted" style="font-size:13px">Adapted from an "AI agents vs agentic AI" infographic. Most production value today sits at levels 1 to 3; levels 4 and 5 need the controls on <a href="#hitl-controls">Human-in-the-loop controls</a>.</p>
 <div id="agent-fit" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">Where do AI agents actually fit?</h2>
