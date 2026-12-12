@@ -5,6 +5,31 @@
   <div class="tabs" id="wftabs"></div>
   <div data-flow="wf"></div>
   <div class="grid g3" style="margin-top:14px" id="wfdetail"></div>
+  <h2>20 agent design patterns at a glance</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Group</th><th>Pattern</th><th>In one line</th></tr>
+    <tr><td rowspan="5"><b>Workflows</b><br><span class="muted">structure tasks</span></td><td>1 · Prompt chaining</td><td>Fixed steps in a row; a gate between steps catches errors</td></tr>
+    <tr><td>2 · Routing</td><td>Classify the input, then send it to a specialist prompt or model</td></tr>
+    <tr><td>3 · Parallelization</td><td>Independent subtasks run at the same time, then merge</td></tr>
+    <tr><td>4 · Orchestrator–workers</td><td>A lead model splits work it can't plan in advance and delegates it</td></tr>
+    <tr><td>5 · Evaluator–optimizer</td><td>Generate, grade against clear criteria, repeat until it passes</td></tr>
+    <tr><td rowspan="5"><b>Reasoning</b><br><span class="muted">better decisions</span></td><td>6 · ReAct</td><td>Reason, act with a tool, read the result, repeat</td></tr>
+    <tr><td>7 · Plan-and-execute</td><td>A planner writes the steps; an executor runs them; replan if a step fails</td></tr>
+    <tr><td>8 · Reflection</td><td>The model critiques and fixes its own draft before answering</td></tr>
+    <tr><td>9 · Tree of thoughts</td><td>Explore several reasoning paths as a tree; score, prune, keep the best</td></tr>
+    <tr><td>10 · Self-consistency</td><td>Ask several times; keep the most common answer</td></tr>
+    <tr><td rowspan="5"><b>Capabilities</b><br><span class="muted">tools, context, controls</span></td><td>11 · Tool use</td><td>The model returns a structured call; your code runs it and returns the result</td></tr>
+    <tr><td>12 · Agentic RAG</td><td>Retrieval is a tool the agent can call, refine and repeat</td></tr>
+    <tr><td>13 · Memory</td><td>The context window for now; a vector store or database for later</td></tr>
+    <tr><td>14 · Human-in-the-loop</td><td>A person approves or edits before irreversible actions</td></tr>
+    <tr><td>15 · Guardrails</td><td>Checks on input and output block injection, data leaks and off-policy answers</td></tr>
+    <tr><td rowspan="5"><b>Multi-agent</b><br><span class="muted">distribute work</span></td><td>16 · Supervisor</td><td>A central agent assigns work to specialists and collects results</td></tr>
+    <tr><td>17 · Hierarchical teams</td><td>Supervisors manage teams, so large workflows stay manageable</td></tr>
+    <tr><td>18 · Hand-off</td><td>Control passes to the agent best suited for the next step</td></tr>
+    <tr><td>19 · Agent-as-tool</td><td>The main agent calls a sub-agent like a function and stays in charge</td></tr>
+    <tr><td>20 · Debate</td><td>Agents critique each other; a judge decides</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Go deeper: workflows below; reasoning on <a href="#agents">AI agents</a> and <a href="#reasoning-models">Reasoning models</a>; capabilities on <a href="#tool-call">Agent tools</a>, <a href="#rag-variants">RAG architectures</a>, <a href="#hitl-controls">Human-in-the-loop controls</a> and <a href="#guardrails">Guardrails</a>; multi-agent on <a href="#agent-swarms">Multi-agent systems</a>. Adapted from "Top 20 AI agent design patterns" (Limestone Digital).</p>
 <div id="llm-workflows" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">LLM workflow patterns</h2>

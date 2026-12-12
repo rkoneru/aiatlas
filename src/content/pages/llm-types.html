@@ -8,3 +8,22 @@
   <h2>Which type for which agent job?</h2>
   <div class="card tablewrap"><table id="lttable"></table></div>
   <p class="muted" style="font-size:13px">These categories overlap. A frontier model can be a GPT-style transformer, use MoE internally, reason like an LRM and see images like a VLM, all at once. Treat the eight as lenses, not exclusive boxes.</p>
+  <h2>Newer architectures and other model families</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag" style="color:var(--purple)">Research</span><h3>HRM · Hierarchical Reasoning Model</h3><p>A small recurrent model (Sapient Intelligence, 2025) with a slow high-level planning module and a fast low-level execution module. It reported strong results on reasoning puzzles with very few parameters and training examples. A research direction, not yet a general-purpose model.</p></div>
+    <div class="card"><span class="tag" style="color:var(--blue)">Research</span><h3>mHC · Manifold-constrained hyper-connections</h3><p>An architecture change from DeepSeek researchers: wider residual connections between layers, constrained so training stays stable at scale. It's a building block inside a Transformer rather than a separate model type.</p></div>
+  </div>
+  <div class="card tablewrap"><table>
+    <tr><th>Other families</th><th>What they do</th><th>In an agent</th></tr>
+    <tr><td><b>Diffusion models</b></td><td>Generate images, audio or video by gradually removing noise</td><td>Media generation tools. See <a href="#gen-media">Generative media</a></td></tr>
+    <tr><td><b>Embedding models</b></td><td>Turn text, images or code into vectors that capture meaning</td><td>Retrieval and memory. See <a href="#vector-search">Vector search</a></td></tr>
+    <tr><td><b>Rerankers and retrieval models</b></td><td>Score how relevant each passage is to a query</td><td>Better RAG. See <a href="#rag">RAG</a></td></tr>
+    <tr><td><b>Reinforcement-learning policies</b></td><td>Learn actions from rewards</td><td>Control, robotics, and training reasoning models</td></tr>
+    <tr><td><b>Hybrid systems</b></td><td>Combine several of the above</td><td>Most production agents: an LLM plus embeddings, a reranker and small specialists</td></tr>
+  </table></div>
+  <h2>Transformer vs mixture of experts</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Dense Transformer</h3><p>Each decoder block has masked self-attention and <b>one feed-forward network that every token passes through</b>. Powerful at understanding context, but every parameter works on every token, so cost grows with model size.</p></div>
+    <div class="card"><h3>Mixture of experts (MoE)</h3><p>The same block, but the feed-forward network is replaced by several <b>experts</b> and a <b>router</b> that sends each token to only a few of them (for example 2 of 64). Total parameters can be huge while the compute per token stays small. All experts must still fit in memory.</p></div>
+  </div>
+  <p class="muted" style="font-size:13px">Attention, layer norms and residual connections are the same in both; only the feed-forward part changes. See the MoE calculator on this page and <a href="#nn-arch">Neural networks</a>. Adapted from "8 types of models used in AI agents" and "Transformer vs mixture of experts" (Limestone Digital) infographics.</p>

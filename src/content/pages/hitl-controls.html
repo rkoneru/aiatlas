@@ -31,3 +31,12 @@
   </div>
   <div class="callout">Regulation points the same way. For high-risk systems, the EU AI Act (Article 14) requires effective human oversight, including the ability to override the system's output and to stop it. See <a href="#ai-compliance">Responsible AI, regulation &amp; compliance</a> and <a href="#guardrails">AI guardrails</a>.</div>
   <p class="muted" style="font-size:13px">Adapted from "8 human-in-the-loop controls for agentic AI" (aidigital.co.uk). The risk tiers and the notes on calibration, sampling and earning autonomy are this site's.</p>
+  <h2 id="gate-engineering">Gate engineering: make AI check its work before it ships</h2>
+  <p><b>A prompt asks the AI to behave. A gate checks that it did.</b> You don't need to be an engineer to build gates; what you need depends on what the AI is allowed to touch.</p>
+  <div class="card tablewrap"><table>
+    <tr><th>Gate</th><th>What it is</th><th>Use it for</th><th>When it makes sense</th><th>Where it lives</th></tr>
+    <tr><td><b>1 · Instruction gates</b><br><span class="muted">anyone using AI</span></td><td>Rules in the AI's instructions that it must check before it answers</td><td>Brand voice, fact and source checks before publishing, format rules for reports</td><td>The AI only drafts and you still review; low cost if one slips through</td><td>Project instructions or a skill in your AI assistant</td></tr>
+    <tr><td><b>2 · Approval gates</b><br><span class="muted">teams letting AI act</span></td><td>The AI prepares the action; a person approves before anything is sent, paid or published</td><td>Customer replies, refunds above a limit, campaigns before they go live</td><td>The AI acts outside your screen; mistakes cost money or trust</td><td>Approval steps in n8n, Zapier, Power Automate; requests in Slack or Teams</td></tr>
+    <tr><td><b>3 · Code gates</b><br><span class="muted">builders and engineering</span></td><td>Automated checks that block the agent until the work passes. No pass, no next step</td><td>Tests before a commit, security scans before a deploy, blocking risky commands</td><td>Agents run unsupervised; production systems; many changes a day</td><td>Hooks in Claude Code, CI checks such as GitHub Actions, review and scanning tools</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Rule of thumb: if the AI only drafts, a written checklist is enough; if it sends, pays or publishes, add a human approval; if agents run while you sleep, enforce gates in code. Adapted from "What is gate engineering?" (Hamza Khalid).</p>

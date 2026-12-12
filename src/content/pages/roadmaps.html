@@ -30,6 +30,23 @@
     <tr><td><b>11 · Security &amp; governance</b></td><td>Prompt-injection protection, API key management, user authentication, output filtering, red-team testing</td><td></td><td>See <a href="#ai-security">AI security</a></td></tr>
   </table></div>
   <p class="muted" style="font-size:13px">Adapted from an "Agentic AI Roadmap 2026" infographic; model names generalized, the Claude Agent SDK and pgvector added, and Atlas links added.</p>
+  <h2>12 frameworks every AI engineer should know</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Framework</th><th>Category</th><th>What it's for</th><th>Best for</th></tr>
+    <tr><td><b>LangGraph</b></td><td>Agents</td><td>Stateful, multi-agent workflows as graphs: cycles, conditional flows, human-in-the-loop</td><td>Agent workflows that need control</td></tr>
+    <tr><td><b>CrewAI</b></td><td>Agents</td><td>Role-based agents that collaborate and delegate tasks</td><td>Multi-agent teams</td></tr>
+    <tr><td><b>Microsoft Agent Framework</b></td><td>Agents</td><td>Building and orchestrating agents, with enterprise integration and workflow support; the successor to AutoGen and Semantic Kernel</td><td>Enterprise agents on Microsoft's stack</td></tr>
+    <tr><td><b>Haystack</b></td><td>RAG</td><td>Modular pipelines for retrieval, search and question answering</td><td>Production RAG and search</td></tr>
+    <tr><td><b>LlamaIndex</b></td><td>RAG</td><td>Connects models to your data: connectors, indexes, query engines, agents</td><td>Knowledge-heavy apps</td></tr>
+    <tr><td><b>FAISS</b></td><td>Vector search</td><td>A library for fast similarity search over very large vector sets, with GPU support</td><td>Vector search inside your own service</td></tr>
+    <tr><td><b>ChromaDB</b></td><td>Vector database</td><td>A lightweight vector database with metadata filtering</td><td>Prototypes and small RAG apps</td></tr>
+    <tr><td><b>Pinecone · Qdrant · Weaviate</b></td><td>Vector database</td><td>Scalable vector databases, managed or self-hosted</td><td>Production vector search</td></tr>
+    <tr><td><b>vLLM</b></td><td>Serving</td><td>High-throughput LLM inference with efficient memory use</td><td>Serving open models at scale. See <a href="#optimization">LLM serving</a></td></tr>
+    <tr><td><b>Ollama</b></td><td>Local models</td><td>Run open models on a laptop or server with one command</td><td>Local development and private experiments</td></tr>
+    <tr><td><b>Hugging Face Transformers</b></td><td>Models</td><td>Pretrained models for text, vision and audio, on PyTorch and other back ends</td><td>Using and fine-tuning open models</td></tr>
+    <tr><td><b>XGBoost</b></td><td>Classical ML</td><td>Gradient-boosted trees: fast, accurate, handles missing values</td><td>Tabular data. See <a href="#ml-basics">ML fundamentals</a></td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Learn one tool per category well before collecting more. Provider SDKs (for example the Claude Agent SDK) belong next to the agent frameworks. Adapted from a "12 AI frameworks every AI engineer should know" infographic; the Microsoft entry is updated to Microsoft Agent Framework.</p>
 <div id="careers" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">AI career paths</h2>

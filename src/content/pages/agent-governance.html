@@ -25,3 +25,21 @@
     <tr><td>5</td><td><b>Governance is now a competitive advantage.</b> How organizations use agents is expected to shape competitive position, yet few have restructured work around them.</td><td>Treat governance as an accelerator, not a brake pedal.</td></tr>
   </table></div>
   <p class="muted" style="font-size:13px">The source infographic cites PwC, McKinsey and Landbase surveys from 2025 (e.g. 79% of companies report agents in use; 75% of tech leaders call governance their main deployment challenge). Those figures come from the infographic; check the original reports before quoting them. See also <a href="#guardrails">guardrails</a>, <a href="#jev">bounded evaluators</a> and <a href="#hitl-controls">eight human-in-the-loop controls</a>.</p>
+  <h2>AI governance in eight steps</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Step</th><th>What to do</th></tr>
+    <tr><td><b>1 · Define AI use cases</b></td><td>Identify every AI application, map its business impact, classify it by risk (low to critical)</td></tr>
+    <tr><td><b>2 · Establish policies and standards</b></td><td>Acceptable use, data handling rules, model usage guidelines, compliance requirements</td></tr>
+    <tr><td><b>3 · Assign ownership</b></td><td>Model owners, accountability, governance roles, escalation paths</td></tr>
+    <tr><td><b>4 · Build guardrails</b></td><td>Input and output validation, prompt-injection protection, tool access control, rate limits. See <a href="#guardrails">AI guardrails</a></td></tr>
+    <tr><td><b>5 · Implement monitoring</b></td><td>Track usage and decisions, log outputs, detect anomalies, measure performance</td></tr>
+    <tr><td><b>6 · Enable human oversight</b></td><td>Human-in-the-loop for high-risk tasks, approval workflows, review checkpoints. See <a href="#hitl-controls">Human-in-the-loop controls</a></td></tr>
+    <tr><td><b>7 · Ensure compliance and audit</b></td><td>Audit trails, alignment with regulation (GDPR, the EU AI Act), explainability reports. See <a href="#ai-compliance">Compliance</a></td></tr>
+    <tr><td><b>8 · Optimize and improve</b></td><td>Analyze failures, update policies, refine systems, keep a feedback loop</td></tr>
+  </table></div>
+  <div class="grid g3">
+    <div class="card"><h3>Common mistakes</h3><ul style="margin:0;padding-left:18px"><li>No risk classification → tag risk early</li><li>No ownership → assign clear accountability</li><li>Static policies → update them continuously</li><li>No logs → enable full traceability</li></ul></div>
+    <div class="card"><h3>Key metrics</h3><ul style="margin:0;padding-left:18px"><li>Policy violation rate</li><li>Model accuracy and drift</li><li>Audit coverage (%)</li><li>Cost per AI workflow</li><li>Human intervention rate</li></ul></div>
+    <div class="card"><h3>Best practices</h3><ul style="margin:0;padding-left:18px"><li>Start governance before scaling</li><li>Combine technical and policy controls</li><li>Prioritize high-risk use cases</li><li>Build audit-first systems</li><li>Align with business KPIs</li></ul></div>
+  </div>
+  <p class="muted" style="font-size:13px">Typical stack: a policy engine (for example Open Policy Agent), tracing and monitoring tools, logs, identity and access management, and audit dashboards. Adapted from "AI governance framework for enterprises" (Manas Dasgupta).</p>

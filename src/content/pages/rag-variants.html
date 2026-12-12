@@ -8,6 +8,15 @@
   <h2>Compare them all</h2>
   <div class="card tablewrap"><table id="ragvtable"></table></div>
   <div class="callout">Rule of thumb: start with <b>retrieve-and-rerank + hybrid search</b>. Add <b>corrective</b> or <b>adaptive</b> routing when you see failures. Reach for <b>graph</b> or <b>agentic</b> RAG only when questions are multi-hop or span several systems.</div>
+  <h2>How RAG evolved</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Stage</th><th>When</th><th>What changed</th><th>Weak spot it fixed</th></tr>
+    <tr><td><b>Naive RAG</b></td><td>2020 (Lewis et al.)</td><td>Embed the question, run one vector search, pass the chunks to the model</td><td>Models answering from memory alone. Remaining problem: weak chunks in, weak answer out, with no checks</td></tr>
+    <tr><td><b>Advanced RAG</b></td><td>2023 (Gao et al. survey)</td><td>Rewrite the query, search with vectors and keywords (hybrid), rerank to keep the best chunks</td><td>Poor recall and irrelevant chunks</td></tr>
+    <tr><td><b>GraphRAG</b></td><td>2024 (Microsoft Research)</td><td>A model turns documents into entities and relationships; community summaries answer big-picture questions</td><td>Questions about a whole corpus that no single chunk answers</td></tr>
+    <tr><td><b>Agentic RAG</b></td><td>2025</td><td>An agent decides when and where to search (vector store, graph, web, SQL), checks the results, and repeats if needed</td><td>One-shot retrieval that can't recover from a miss</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">Each stage costs more than the last; most production systems are advanced RAG with an agentic step only where questions need it. Adapted from "The evolution of RAG" infographic.</p>
 <div id="rag-compare" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">RAG vs Agentic RAG vs Graph RAG</h2>

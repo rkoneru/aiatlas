@@ -24,6 +24,17 @@
     <label class="toggle"><input type="checkbox" id="q3"><span><b>Subtasks need different specialists, permissions or owners</b><br><span class="muted">For example retrieval, verification, escalation and follow-up.</span></span></label>
     <p class="rec" id="qrec"></p><p class="muted" id="qwhy" style="margin:0"></p>
   </div>
+  <h2>Graph engineering: six terms</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Term</th><th>What it means</th></tr>
+    <tr><td><b>Node</b></td><td>One step in the graph. It can hold a single tool call, an agent, or a whole loop that works something out before handing off the result</td></tr>
+    <tr><td><b>Edge / route</b></td><td>The paths between nodes. A node can have several outgoing routes</td></tr>
+    <tr><td><b>Conditional edge</b></td><td>A dynamic route: code or a model looks at the current state and decides which node runs next. This is where quality gates and safety checks are enforced</td></tr>
+    <tr><td><b>State machine</b></td><td>The shape of the graph: every node is a state the work can be in, with a check at each one deciding where it goes next. A flow in n8n is one</td></tr>
+    <tr><td><b>Shared state</b></td><td>The data every node reads and writes, for example messages, context and the next step. One object travels the whole graph</td></tr>
+    <tr><td><b>Agent loop</b></td><td>A node that acts, observes the result and repeats until done, without a person prompting each step</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">The state machine is the shape; shared state is what actually moves through it. LangGraph, n8n and most workflow engines use these ideas. Adapted from a "Graph engineering" infographic.</p>
 <div id="harness" class="merged"><hr class="mg-hr">
   
   <h2 class="mg-h">Harness engineering: from powerful models to reliable results</h2>

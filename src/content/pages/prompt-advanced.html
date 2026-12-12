@@ -28,3 +28,18 @@
     <tr><td>Context clash</td><td>Contradictory instructions or facts in the window</td><td>One source of truth; dedupe; date-stamp facts</td></tr>
     <tr><td>Lost in the middle</td><td>Facts buried mid-context get ignored</td><td>Put key facts near the start or right before the question</td></tr>
   </table></div>
+  <h2>Context engineering for agents</h2>
+  <p>An agent is only as good as what's in its context window when it decides. Context engineering is the work of putting the right information there, and nothing else, on every step.</p>
+  <div data-flow="ctxops" data-theme="soft"></div>
+  <div class="card tablewrap"><table>
+    <tr><th>Operation</th><th>What it means</th><th>How</th></tr>
+    <tr><td><b>Write</b></td><td>Save context outside the window for later</td><td>Long-term memory (across sessions), short-term memory (within a session), a runtime state object</td></tr>
+    <tr><td><b>Read</b></td><td>Pull in only what this step needs</td><td>From tools, memory and knowledge, selected by relevance</td></tr>
+    <tr><td><b>Compress</b></td><td>Keep the meaning, drop the tokens</td><td>Summarize long history; trim old tool results; keep decisions and open tasks</td></tr>
+    <tr><td><b>Isolate</b></td><td>Split context so each part stays focused</td><td>Separate state, sandboxed environments, sub-agents with their own windows</td></tr>
+  </table></div>
+  <div class="grid g2">
+    <div class="card"><h3>What goes in the window</h3><ol style="margin:0;padding-left:20px"><li><b>System prompt</b>: role, behaviour and rules</li><li><b>User message</b>, with <b>query augmentation</b>: rewrite or enrich it</li><li><b>Retrieved documents</b> from external sources</li><li><b>Tool definitions</b> and results</li><li><b>Memory</b>: a memory file and the message history</li></ol></div>
+    <div class="card"><h3>Good practices</h3><ul style="margin:0;padding-left:18px"><li><b>Compression</b>: replace long history with a summary plus recent messages</li><li><b>Truncation</b>: drop the oldest or least relevant messages first, never the instructions</li><li><b>Structuring</b>: put context in labelled sections or structured fields, not one blob</li><li><b>Continuity</b>: carry key facts and decisions across sessions</li><li><b>Prioritization</b>: instructions and the current task first, background last; cut from the bottom</li></ul></div>
+  </div>
+  <p class="muted" style="font-size:13px">With Claude: prompt caching keeps the stable top of the window cheap, compaction summarizes long runs, context editing clears old tool results, and skills load instructions only when they're needed. See <a href="#context-retrieval">Context retrieval</a>. Adapted from three context-engineering infographics (Limestone Digital and others).</p>
